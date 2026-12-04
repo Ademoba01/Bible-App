@@ -1,30 +1,37 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/cross_references_service.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
 import '../../theme.dart';
 
-/// Opens a slide-up modal sheet listing OpenBible.info Treasury of Scripture
-/// Knowledge cross-references for [sourceRef], ranked by votes desc.
+/// Opens a floating centered tile listing OpenBible.info Treasury of
+/// Scripture Knowledge cross-references for [sourceRef], ranked by
+/// votes desc. Was a bottom-sheet; user feedback 2026-12-04: "make
+/// it a floating tile, rather than being at base of screen" — the
+/// bottom sheet dominated the viewport and pushed study text off
+/// screen. The floating tile sits centered, max ~420px wide, with
+/// a dim scrim.
 ///
-/// Tapping a ref closes the sheet and jumps the Read tab to that verse.
+/// Tapping a ref opens a peek bubble with the verse text; "Read full
+/// chapter" opens the destination chapter in a new browser tab on
+/// web (preserves the user's study position in the original tab).
 Future<void> showCrossReferencesSheet(
   BuildContext context,
   WidgetRef ref,
   VerseRef sourceRef,
 ) {
-  return showModalBottomSheet<void>(
+  return showDialog<void>(
     context: context,
-    isScrollControlled: true,
-    backgroundColor: BrandColors.warmWhite,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    barrierColor: Colors.black54,
+    builder: (_) => Center(
+      child: _CrossReferencesSheet(sourceRef: sourceRef),
     ),
-    builder: (_) => _CrossReferencesSheet(sourceRef: sourceRef),
   );
 }
 
@@ -43,30 +50,31 @@ class _CrossReferencesSheet extends ConsumerWidget {
       verse: sourceRef.verse,
     )));
 
-    return DraggableScrollableSheet(
-      initialChildSize: 0.6,
-      minChildSize: 0.35,
-      maxChildSize: 0.92,
-      expand: false,
-      builder: (context, scrollController) => Container(
+    final screen = MediaQuery.of(context).size;
+    final maxH = screen.height * 0.75;
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        width: 440,
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        constraints: BoxConstraints(maxHeight: maxH),
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF2B1E19) : BrandColors.warmWhite,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Column(
-          children: [
-            // ── Drag handle ──
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 6),
-              child: Container(
-                width: 42,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: BrandColors.brownMid.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: BrandColors.gold.withValues(alpha: 0.3)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.25),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
             ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             // ── Header ──
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
@@ -148,7 +156,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                     return _EmptyState(theme: theme);
                   }
                   return ListView.separated(
-                    controller: scrollController,
+                    shrinkWrap: true,
                     padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
                     itemCount: refs.length,
                     separatorBuilder: (_, __) => Divider(
@@ -212,6 +220,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -331,11 +340,31 @@ class _CrossReferencesSheet extends ConsumerWidget {
 
   void _jumpTo(BuildContext context, WidgetRef ref, VerseRef target) {
     HapticFeedback.lightImpact();
+    if (kIsWeb) {
+      // User feedback 2026-12-04: tapping "Read full chapter" was
+      // replacing the chapter the user was studying — destroys the
+      // study sequence. On web, open the destination verse in a new
+      // browser tab so the original study context stays intact in
+      // the current tab. The ?book=&chapter=&verse= deep-link is
+      // picked up by main.dart's _applyDeepLinkFromUrl which lands
+      // the new tab on the exact verse with highlight + auto-scroll.
+      final url = Uri.parse(
+        '/?book=${Uri.encodeComponent(target.book)}'
+        '&chapter=${target.chapter}'
+        '&verse=${target.verse}',
+      );
+      launchUrl(url, webOnlyWindowName: '_blank');
+      Navigator.of(context).pop();
+      return;
+    }
+    // Native: no "new tab" equivalent, jump in-place. (Future work:
+    // push a modal Reading screen so native users can back-swipe to
+    // return to their study chapter.)
     Navigator.of(context).pop();
     ref.read(readingLocationProvider.notifier).setBook(target.book);
     ref.read(readingLocationProvider.notifier).setChapter(target.chapter);
     ref.read(highlightVerseProvider.notifier).state = target.verse;
-    ref.read(tabIndexProvider.notifier).set(1); // Read tab
+    ref.read(tabIndexProvider.notifier).set(1);
   }
 }
 
