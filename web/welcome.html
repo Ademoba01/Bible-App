@@ -22,7 +22,12 @@
   <!-- Brand fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- Cormorant Garamond for display (printed-Bible register — chosen
+       for subject), Lora for body (reads as book text, not UI chrome).
+       Two faces, two jobs. Playfair Display was previously loaded and
+       used on .wordmark; removed per Unvibe rule 6 (overused serif
+       trio with Instrument Serif and Fraunces). -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -45,15 +50,18 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    h1, h2, h3, .display { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; }
-    .wordmark { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3, .display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .wordmark { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     /* Layout */
     .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     .stack-32 > * + * { margin-top: 32px; }
     .section { padding: 96px 0; }
 
-    /* Hero */
+    /* Hero — flat brown-deep ground. Unvibe rule 8: no gradients, no
+       radial glows. Previously stacked a diagonal linear-gradient over
+       a corner radial over a grid overlay; stripped to one solid
+       colour so the typography carries the hero on its own. */
     .hero {
       position: relative;
       min-height: 92vh;
@@ -61,20 +69,10 @@
       align-items: center;
       color: white;
       overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(43,22,16,0.88) 0%, rgba(93,64,55,0.85) 50%, rgba(43,22,16,0.92) 100%),
-        radial-gradient(circle at 30% 20%, rgba(196,146,62,0.35), transparent 50%),
-        var(--brown-deep);
+      background: var(--brown-deep);
     }
-    .hero-grid {
-      position: absolute; inset: 0; opacity: 0.06;
-      background-image:
-        linear-gradient(white 1px, transparent 1px),
-        linear-gradient(90deg, white 1px, transparent 1px);
-      background-size: 80px 80px;
-      pointer-events: none;
-    }
-    .hero-content { position: relative; text-align: center; }
+    .hero-grid { display: none; } /* kept for markup compatibility */
+    .hero-content { position: relative; text-align: left; max-width: 760px; }
     .brand-badge {
       display: inline-flex; align-items: center; gap: 12px;
       padding: 10px 20px;
@@ -133,11 +131,11 @@
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: white;
-      box-shadow: 0 6px 20px rgba(196,146,62,0.4);
+      background: var(--gold);
+      color: #2A2118;
+      box-shadow: 0 2px 6px rgba(42,33,24,0.18);
     }
-    .btn-primary:hover { box-shadow: 0 8px 28px rgba(196,146,62,0.55); }
+    .btn-primary:hover { background: var(--gold-soft); }
     .btn-glass {
       background: rgba(255,255,255,0.08);
       color: white;
@@ -153,16 +151,8 @@
     }
     .btn-ghost:hover { background: var(--brown); color: white; }
 
-    /* Section headings */
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
+    /* Section headings — eyebrow labels removed per Unvibe rule 2.
+       The H2 now carries the full context on its own. */
     .section h2 {
       font-size: clamp(32px, 5vw, 48px);
       font-weight: 700;
@@ -204,7 +194,7 @@
       justify-content: center;
       font-size: 32px;
       margin-bottom: 20px;
-      background: radial-gradient(circle at 30% 30%, rgba(196,146,62,0.25), rgba(196,146,62,0.10));
+      background: rgba(196,146,62,0.14);
       border: 1px solid rgba(196,146,62,0.3);
     }
     .feature-card h3 {
@@ -229,15 +219,15 @@
     }
     @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
     .checklist { list-style: none; padding: 0; }
+    /* Unvibe rule 5: no decorative horizontal borders between list
+       items. Space + gold check badge do the separating. */
     .checklist li {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(93,64,55,0.10);
+      padding: 10px 0;
       font-size: 17px;
     }
-    .checklist li:last-child { border-bottom: none; }
     .checklist .check {
       flex-shrink: 0;
       width: 26px; height: 26px;
@@ -248,7 +238,7 @@
       font-size: 14px; font-weight: 700;
     }
     .device-frame {
-      background: linear-gradient(145deg, var(--brown-deep), var(--brown));
+      background: var(--brown-deep);
       border-radius: 32px;
       padding: 16px;
       box-shadow: 0 24px 60px rgba(43,22,16,0.30);
@@ -259,17 +249,15 @@
       display: block;
     }
 
-    /* Final CTA */
+    /* Final CTA — flat brown-deep ground. */
     .final-cta {
-      background:
-        radial-gradient(circle at 80% 0%, rgba(196,146,62,0.25), transparent 50%),
-        linear-gradient(135deg, var(--brown-deep), var(--brown));
+      background: var(--brown-deep);
       color: white;
       text-align: center;
       padding: 96px 0;
     }
     .final-cta h2 { color: white; }
-    .final-cta .lede { color: rgba(255,255,255,0.78); }
+    .final-cta .lede { color: rgba(255,255,255,0.82); }
 
     /* Footer */
     footer {
@@ -300,6 +288,18 @@
     .skip-link:focus {
       top: 0;
     }
+
+    /* Unvibe rule 9: respect reduced motion. */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn:hover { transform: none; }
+      .feature-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -311,7 +311,7 @@
     <div class="hero-grid"></div>
     <div class="container hero-content">
       <a href="/" class="brand-badge" style="text-decoration:none; color:white;">
-        <img src="favicon.png" alt="Rhema icon" />
+        <img src="favicon.png" alt="Rhema icon" width="32" height="32" />
         <span class="wordmark" style="font-weight:800;">Rhema Study Bible</span>
       </a>
       <h1>
@@ -320,22 +320,18 @@
         your language
       </h1>
       <p class="hero-tagline">
-        Free • Ad-free • Smart search • Audio with karaoke highlighting<br>
-        Built for families, kids, and serious students of Scripture.
+        Read scripture, hear it, search it, study it. Free and ad-free, for families and students of the word.
       </p>
-      <!-- Primary call-to-action row. The web app at / is the only
-           live install path right now — iOS and Android native builds
-           are in beta behind GitHub. Previous version pointed at a
-           Play Store listing that 404'd (not published yet) and used
-           an 🍎 emoji "coming soon" chip; both looked unprofessional
-           relative to the product underneath. Now: honest state
-           labels ("Beta") + the live GitHub repo for anyone who wants
-           to inspect the code or grab the APK. -->
+      <!-- Primary CTA row. Only the web app is live; iOS/Android are
+           in beta behind GitHub. Previous version used a dead Play
+           Store link + "🍎 coming soon" chip; both read as
+           unprofessional. Emoji glyphs stripped per Unvibe (icons
+           belong in SVG or type, not emoji). -->
       <div class="cta-row">
-        <a href="/" class="btn btn-primary">📖 Open the Web App</a>
-        <a href="https://github.com/Ademoba01/Bible-App/releases" class="btn btn-glass" rel="noopener">⬇ Android APK <span style="opacity:0.7;font-size:0.85em;">· Beta</span></a>
-        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener"> iOS — Join the Beta <span style="opacity:0.7;font-size:0.85em;">· soon</span></a>
-        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">★ Star on GitHub</a>
+        <a href="/" class="btn btn-primary">Open the Web App</a>
+        <a href="https://github.com/Ademoba01/Bible-App/releases" class="btn btn-glass" rel="noopener">Android APK (Beta)</a>
+        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">iOS beta — join on GitHub</a>
+        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">Star on GitHub</a>
       </div>
     </div>
   </section>
@@ -344,8 +340,7 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div class="section-eyebrow">What's inside</div>
-        <h2>Everything you need to grow</h2>
+        <h2>Six tools for a serious reader</h2>
         <p class="lede">Read, listen, study, share, pray. All without ads or subscriptions.</p>
       </div>
       <div class="features">
@@ -394,9 +389,8 @@
   <section class="section band-cream">
     <div class="container">
       <div class="section-head">
-        <div class="section-eyebrow">For families</div>
-        <h2>Made for kids and families</h2>
-        <p class="lede">Safe. Ad-free. No social features. Just God's Word, told well.</p>
+        <h2>Kids mode is a real mode, not an afterthought</h2>
+        <p class="lede">Safe, ad-free, no social features. Just scripture told well, for ages 5–10.</p>
       </div>
       <div class="two-col">
         <ul class="checklist">
@@ -407,22 +401,22 @@
           <li><span class="check">✓</span> Math gate keeps Kids Mode kid-safe</li>
         </ul>
         <div class="device-frame">
-          <img src="/icons/kids-mode-hero.png" alt="Rhema Kids Mode — Animated Bible Stories grid with Creation, Noah's Ark, David & Goliath and more" loading="lazy" />
+          <img src="/icons/kids-mode-hero.png" alt="Rhema Kids Mode — Animated Bible Stories grid with Creation, Noah's Ark, David & Goliath and more" loading="lazy" width="390" height="844" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
+  <!-- FINAL CTA — eyebrow removed, dead Play Store 404 link replaced
+       with GitHub beta, emoji glyphs stripped from buttons. -->
   <section class="final-cta">
     <div class="container">
-      <div class="section-eyebrow" style="color:var(--gold-soft);">Start today</div>
       <h2 style="font-size: clamp(36px, 6vw, 56px); margin-bottom: 16px;">Pick up where you left off</h2>
-      <p class="lede" style="margin: 0 auto 40px;">No signup required. Open the app, choose a translation, and start reading.</p>
+      <p class="lede" style="margin: 0 auto 40px;">No signup required. Open the app, choose a translation, start reading.</p>
       <div class="cta-row">
-        <a href="/" class="btn btn-primary">📖 Open the Web App</a>
-        <a href="https://play.google.com/store/apps/details?id=com.rhemabibles.app" class="btn btn-glass">▷ Google Play</a>
-        <a href="#ios-coming-soon" class="btn btn-glass">🍎 App Store (soon)</a>
+        <a href="/" class="btn btn-primary">Open the Web App</a>
+        <a href="https://github.com/Ademoba01/Bible-App/releases" class="btn btn-glass" rel="noopener">Android APK (Beta)</a>
+        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">iOS beta — join on GitHub</a>
       </div>
     </div>
   </section>

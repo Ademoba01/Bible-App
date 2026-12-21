@@ -136,14 +136,19 @@ header .nav-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
 main { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
 h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; margin: 8px 0 4px; color: var(--brown-deep); font-weight: 700; letter-spacing: -0.5px; }
 h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; margin: 24px 0 8px; color: var(--brown); font-weight: 600; }
-.breadcrumb { font-size: 13px; color: var(--brown-mid); margin-bottom: 4px; }
+/* Breadcrumb: darkened from brown-mid (#8D6E63, 4.17:1 fails body AA)
+   to brown (#5D4037, 7.7:1 pass). */
+.breadcrumb { font-size: 13px; color: var(--brown); margin-bottom: 4px; }
 .breadcrumb a { color: var(--brown); text-decoration: none; }
 .breadcrumb a:hover { color: var(--gold-deep); text-decoration: underline; }
-.chapter-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; margin: 20px 0; border-top: 1px solid rgba(160,123,40,0.2); border-bottom: 1px solid rgba(160,123,40,0.2); font-size: 14px; }
+/* Chapter nav: space + background tint instead of two borders
+   (Unvibe rule 5 — horizontal rules only where they do a job). */
+.chapter-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; margin: 20px 0; background: rgba(160,123,40,0.06); border-radius: 10px; font-size: 14px; }
 .chapter-nav a { color: var(--brown-deep); text-decoration: none; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(212,168,67,0.1); }
 .chapter-nav a:hover { background: rgba(212,168,67,0.25); }
 .chapter-nav .center { color: var(--brown-mid); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; }
-.open-app { display: inline-block; margin: 16px 0 8px; padding: 10px 18px; background: linear-gradient(135deg, #FFC107 0%, #D4A843 100%); color: #3E2723; text-decoration: none; font-weight: 700; border-radius: 22px; font-size: 14px; box-shadow: 0 2px 6px rgba(160,123,40,0.2); }
+/* Open-in-app button: flat gold per Unvibe rule 8 (no gradients). */
+.open-app { display: inline-block; margin: 16px 0 8px; padding: 10px 18px; background: var(--gold); color: #3E2723; text-decoration: none; font-weight: 700; border-radius: 22px; font-size: 14px; box-shadow: 0 2px 6px rgba(160,123,40,0.2); }
 .open-app:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(160,123,40,0.3); }
 .verse { padding: 4px 0; scroll-margin-top: 80px; }
 .verse-num { color: var(--gold-deep); font-weight: 700; font-size: 0.85em; vertical-align: super; margin-right: 6px; font-family: 'Lora', Georgia, serif; }
@@ -155,13 +160,23 @@ h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; margin:
 .chapter-text { font-size: 17px; line-height: 1.75; letter-spacing: -0.1px; }
 .chapter-text .verse:target { background: rgba(212,168,67,0.25); border-radius: 4px; padding-left: 6px; padding-right: 6px; margin-left: -6px; }
 .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 12px 0 32px; }
-.book-grid a { display: block; padding: 10px 12px; background: var(--cream); color: var(--brown-deep); text-decoration: none; border: 1px solid rgba(160,123,40,0.25); border-radius: 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; font-weight: 600; text-align: center; transition: all 0.15s; }
+.book-grid a { display: block; padding: 10px 12px; background: var(--cream); color: var(--brown-deep); text-decoration: none; border: 1px solid rgba(160,123,40,0.25); border-radius: 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; font-weight: 600; text-align: center; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
 .book-grid a:hover { background: var(--gold); color: var(--brown-deep); border-color: var(--gold-deep); }
 .chapter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 12px 0 32px; }
-.chapter-grid a { display: block; padding: 10px 0; background: var(--cream); color: var(--brown-deep); text-decoration: none; border: 1px solid rgba(160,123,40,0.25); border-radius: 6px; font-size: 15px; font-weight: 600; text-align: center; transition: all 0.15s; }
+.chapter-grid a { display: block; padding: 10px 0; background: var(--cream); color: var(--brown-deep); text-decoration: none; border: 1px solid rgba(160,123,40,0.25); border-radius: 6px; font-size: 15px; font-weight: 600; text-align: center; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
 .chapter-grid a:hover { background: var(--gold); color: var(--brown-deep); border-color: var(--gold-deep); }
-footer { text-align: center; padding: 24px 20px 40px; color: var(--brown-mid); font-size: 12px; }
-footer a { color: var(--brown-mid); }
+footer { text-align: center; padding: 24px 20px 40px; color: var(--brown); font-size: 12px; }
+footer a { color: var(--brown); }
+/* Unvibe rule 9: respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .open-app:hover { transform: none; }
+}
 @media (prefers-color-scheme: dark) {
   html, body { background: #2C1A12; color: #E8D9C4; }
   main { color: #E8D9C4; }
@@ -314,7 +329,7 @@ def render_chapter_page(
 </head>
 <body>
 <header>
-  <a href="/bible/" class="brand">📖 Rhema Study Bible</a>
+  <a href="/bible/" class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px;"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/><path d="M12 10v3M10.5 11.5h3"/></svg>Rhema Study Bible</a>
   <a href="/bible/" class="nav-link">Read</a>
   <a href="/" class="nav-link">Search</a>
   <a href="/welcome.html" class="nav-link">Features</a>
@@ -409,7 +424,7 @@ def render_book_page(book_name: str, book_slug: str, chapters: dict, testament: 
 </head>
 <body>
 <header>
-  <a href="/bible/" class="brand">📖 Rhema Study Bible</a>
+  <a href="/bible/" class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px;"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/><path d="M12 10v3M10.5 11.5h3"/></svg>Rhema Study Bible</a>
   <a href="/bible/" class="nav-link">Read</a>
   <a href="/" class="nav-link">Search</a>
   <a href="/welcome.html" class="nav-link">Features</a>
@@ -476,7 +491,7 @@ def render_index(books: list) -> str:
 </head>
 <body>
 <header>
-  <a href="/bible/" class="brand">📖 Rhema Study Bible</a>
+  <a href="/bible/" class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px;"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/><path d="M12 10v3M10.5 11.5h3"/></svg>Rhema Study Bible</a>
   <a href="/bible/" class="nav-link">Read</a>
   <a href="/" class="nav-link">Search</a>
   <a href="/welcome.html" class="nav-link">Features</a>
