@@ -115,9 +115,9 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete Note', style: GoogleFonts.lora()),
+        title: Text('Delete Note', style: GoogleFonts.literata()),
         content: Text('Are you sure you want to delete "${note.title}"?',
-            style: GoogleFonts.lora()),
+            style: GoogleFonts.literata()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -153,7 +153,7 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Study Notes', style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+        title: Text('Study Notes', style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: BrandColors.brown,
@@ -172,7 +172,7 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
                       const SizedBox(height: 16),
                       Text(
                         'No notes yet',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 20,
                           fontWeight: FontWeight.w600,
                           color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -181,7 +181,7 @@ class _StudyNotesScreenState extends ConsumerState<StudyNotesScreen> {
                       const SizedBox(height: 8),
                       Text(
                         'Tap + to capture your first insight',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 14,
                           color: BrandColors.brownMid,
                         ),
@@ -260,7 +260,7 @@ class _NoteCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     note.title,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -283,7 +283,7 @@ class _NoteCard extends StatelessWidget {
             // Date
             Text(
               dateStr,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 color: BrandColors.brownMid.withValues(alpha: 0.7),
               ),
@@ -292,7 +292,7 @@ class _NoteCard extends StatelessWidget {
             // Content preview
             Text(
               note.content,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 14,
                 color: isDark
                     ? BrandColors.cream.withValues(alpha: 0.75)
@@ -323,7 +323,7 @@ class _NoteCard extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         note.relatedVerse!,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: BrandColors.gold.withValues(alpha: 0.9),
@@ -497,7 +497,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
             children: [
               Text(
                 isEditing ? 'Edit Note' : 'New Note',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -507,12 +507,12 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
               // Title
               TextField(
                 controller: _titleCtrl,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   color: isDark ? BrandColors.cream : BrandColors.dark,
                 ),
                 decoration: InputDecoration(
                   labelText: 'Title',
-                  labelStyle: GoogleFonts.lora(color: BrandColors.brownMid),
+                  labelStyle: GoogleFonts.literata(color: BrandColors.brownMid),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -528,13 +528,13 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                 controller: _contentCtrl,
                 maxLines: 6,
                 onChanged: _onContentChanged,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   color: isDark ? BrandColors.cream : BrandColors.dark,
                 ),
                 decoration: InputDecoration(
                   labelText: 'Your thoughts...',
                   alignLabelWithHint: true,
-                  labelStyle: GoogleFonts.lora(color: BrandColors.brownMid),
+                  labelStyle: GoogleFonts.literata(color: BrandColors.brownMid),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -559,7 +559,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                       : const Icon(Icons.auto_awesome, size: 16),
                   label: Text(
                     _scanning ? 'Scanning...' : 'Scan for verses',
-                    style: GoogleFonts.lora(fontSize: 12),
+                    style: GoogleFonts.literata(fontSize: 12),
                   ),
                   style: TextButton.styleFrom(
                     foregroundColor: BrandColors.gold,
@@ -576,7 +576,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                     const SizedBox(width: 6),
                     Text(
                       'Related verses found',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: BrandColors.gold,
@@ -610,7 +610,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                             ),
                             label: Text(
                               v.ref.id,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 color: isDark
@@ -640,16 +640,16 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
               // Related verse
               TextField(
                 controller: _verseCtrl,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   color: isDark ? BrandColors.cream : BrandColors.dark,
                 ),
                 decoration: InputDecoration(
                   labelText: 'Related verse (optional)',
                   hintText: 'e.g. John 3:16',
-                  hintStyle: GoogleFonts.lora(
+                  hintStyle: GoogleFonts.literata(
                     color: BrandColors.brownMid.withValues(alpha: 0.5),
                   ),
-                  labelStyle: GoogleFonts.lora(color: BrandColors.brownMid),
+                  labelStyle: GoogleFonts.literata(color: BrandColors.brownMid),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -666,7 +666,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
                     child: Text('Cancel',
-                        style: GoogleFonts.lora(color: BrandColors.brownMid)),
+                        style: GoogleFonts.literata(color: BrandColors.brownMid)),
                   ),
                   const SizedBox(width: 10),
                   FilledButton(
@@ -679,7 +679,7 @@ class _NoteEditorDialogState extends ConsumerState<_NoteEditorDialog> {
                       ),
                     ),
                     child: Text(isEditing ? 'Save' : 'Create',
-                        style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                        style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                   ),
                 ],
               ),

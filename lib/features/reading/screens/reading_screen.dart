@@ -211,7 +211,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
           children: [
             Text(
               'Copy verses straight to clipboard — no selection mode required.',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -236,7 +236,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                 ),
                 const SizedBox(width: 12),
                 Text('to',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                         fontSize: 14,
                         color: theme.colorScheme.onSurfaceVariant)),
                 const SizedBox(width: 12),
@@ -318,7 +318,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
             ),
             title: Text(
               t.name,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontWeight:
                     isCurrent ? FontWeight.w700 : FontWeight.w500,
                 color: theme.colorScheme.onSurface,
@@ -328,7 +328,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
               t.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -344,7 +344,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                     ),
                     child: Text(
                       'Offline',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.brownDeep,
@@ -393,7 +393,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: Text(
                   'Local translations work offline. Online ones need a connection but cover more languages.',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 12,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -404,7 +404,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                   padding:
                       const EdgeInsets.fromLTRB(20, 8, 20, 4),
                   child: Text('Offline',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
@@ -418,7 +418,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                   padding:
                       const EdgeInsets.fromLTRB(20, 12, 20, 4),
                   child: Text('Online',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
@@ -884,7 +884,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen>
                                                   : returnContext == 'map'
                                                       ? 'Back to Map'
                                                       : 'Back',
-                                          style: GoogleFonts.lora(
+                                          style: GoogleFonts.literata(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
@@ -1641,7 +1641,7 @@ class _VerseListState extends State<_VerseList> {
                           children: [
                             Text(
                               'Test your knowledge',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 color: theme.colorScheme.onSurface,
@@ -1650,7 +1650,7 @@ class _VerseListState extends State<_VerseList> {
                             const SizedBox(height: 2),
                             Text(
                               'Quiz yourself on $book $chapterNum',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 13,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -1823,7 +1823,7 @@ class _VerseListState extends State<_VerseList> {
                         redLetterMode: redLetterMode,
                         blueLetterMode: blueLetterMode,
                         translationId: translationId,
-                        baseStyle: GoogleFonts.lora(
+                        baseStyle: GoogleFonts.literata(
                           fontSize: fontSize,
                           height: 1.7,
                           color: theme.colorScheme.onSurface,
@@ -2049,7 +2049,7 @@ class _VerseListState extends State<_VerseList> {
                     ),
                     child: Text(
                       '${_selectedVerses.length} verse${_selectedVerses.length > 1 ? "s" : ""}',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -2930,7 +2930,7 @@ class _ReadingSearchSheetState extends ConsumerState<_ReadingSearchSheet> {
                                   ? 'Type "John 3:16" to jump directly, or search any word or phrase.'
                                   : 'No matches. Try a different word.',
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 13,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -2948,7 +2948,7 @@ class _ReadingSearchSheetState extends ConsumerState<_ReadingSearchSheet> {
                               dense: true,
                               title: Text(
                                 r.ref.id,
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: BrandColors.brownDeep,
@@ -2958,7 +2958,7 @@ class _ReadingSearchSheetState extends ConsumerState<_ReadingSearchSheet> {
                                 r.text,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 13,
                                   height: 1.4,
                                 ),

@@ -130,7 +130,7 @@ class _CodexScreenState extends ConsumerState<CodexScreen> {
               ),
               Text(
                 'Current streak  ·  Longest: $longest',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 12,
                   color: _ink.withValues(alpha: 0.65),
                 ),
@@ -216,7 +216,7 @@ class _CodexScreenState extends ConsumerState<CodexScreen> {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 fontWeight: earned ? FontWeight.w600 : FontWeight.w400,
                 color: earned ? _ink : _ink.withValues(alpha: 0.5),
@@ -294,7 +294,7 @@ class _CodexScreenState extends ConsumerState<CodexScreen> {
               name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 11,
                 fontWeight: isDone ? FontWeight.w600 : FontWeight.w400,
                 color: isDone ? _ink : _ink.withValues(alpha: 0.7),
@@ -311,7 +311,7 @@ class _CodexScreenState extends ConsumerState<CodexScreen> {
     if (freezes <= 0) {
       return Text(
         'No freezes available. Earn them through study plans.',
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 13,
           fontStyle: FontStyle.italic,
           color: _ink.withValues(alpha: 0.6),

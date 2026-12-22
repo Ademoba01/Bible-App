@@ -199,7 +199,7 @@ class _IntentStep extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Why are you\nhere today?',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 30,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -209,7 +209,7 @@ class _IntentStep extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             'Pick what feels closest. We\u2019ll tailor your first verses.',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 14,
               color: Colors.white.withValues(alpha: 0.78),
               height: 1.4,
@@ -280,7 +280,7 @@ class _IntentCard extends StatelessWidget {
                   children: [
                     Text(
                       option.title,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -289,7 +289,7 @@ class _IntentCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       option.subtitle,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12.5,
                         color: Colors.white.withValues(alpha: 0.7),
                         height: 1.35,
@@ -348,7 +348,7 @@ class _LanguageStep extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             'Read in your\nlanguage',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 30,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -358,7 +358,7 @@ class _LanguageStep extends ConsumerWidget {
           const SizedBox(height: 10),
           Text(
             'Pick a translation. You can change this anytime in Settings.',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 14,
               color: Colors.white.withValues(alpha: 0.78),
               height: 1.4,
@@ -434,7 +434,7 @@ class _TranslationTile extends StatelessWidget {
                       children: [
                         Text(
                           option.label,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -450,7 +450,7 @@ class _TranslationTile extends StatelessWidget {
                           ),
                           child: Text(
                             option.language,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: Colors.white.withValues(alpha: 0.85),
@@ -462,7 +462,7 @@ class _TranslationTile extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       option.note,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12.5,
                         color: Colors.white.withValues(alpha: 0.7),
                       ),
@@ -549,7 +549,7 @@ class _FirstVerseStep extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             'Your first\nverse awaits',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 30,
               fontWeight: FontWeight.w700,
               color: Colors.white,
@@ -559,7 +559,7 @@ class _FirstVerseStep extends ConsumerWidget {
           const SizedBox(height: 10),
           Text(
             'John 3:16 \u2014 the heart of the Gospel.',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 14,
               color: Colors.white.withValues(alpha: 0.78),
               height: 1.4,
@@ -646,7 +646,7 @@ class _VerseCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           reference,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.2,
@@ -664,7 +664,7 @@ class _VerseCard extends StatelessWidget {
                                     const EdgeInsets.symmetric(vertical: 16),
                                 child: Text(
                                   'Loading\u2026',
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 16,
                                     fontStyle: FontStyle.italic,
                                     color: Colors.white
@@ -675,7 +675,7 @@ class _VerseCard extends StatelessWidget {
                             : Text(
                                 text ??
                                     'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.',
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 19,
                                   height: 1.55,
                                   fontStyle: FontStyle.italic,
@@ -690,7 +690,7 @@ class _VerseCard extends StatelessWidget {
                       children: [
                         Text(
                           'Tap to open',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: BrandColors.gold,
@@ -773,7 +773,7 @@ class _BottomBar extends StatelessWidget {
                   ),
                   child: Text(
                     'Back',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
@@ -848,7 +848,7 @@ class _PrimaryButton extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: BrandColors.dark,

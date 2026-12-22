@@ -120,11 +120,11 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text('Great study session! \u{1F4D6}',
-            style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         content: Text(
           'You studied for $_selectedMinutes minutes.\n'
           'Total study time: $_totalStudyMinutes minutes.',
-          style: GoogleFonts.lora(),
+          style: GoogleFonts.literata(),
         ),
         actions: [
           FilledButton(
@@ -136,7 +136,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
               backgroundColor: BrandColors.brown,
               foregroundColor: BrandColors.cream,
             ),
-            child: Text('Done', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+            child: Text('Done', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -173,7 +173,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
               const SizedBox(width: 10),
               Text(
                 'Study Timer',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -182,7 +182,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
               const Spacer(),
               Text(
                 '${_totalStudyMinutes}m total',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 12,
                   color: BrandColors.brownMid.withValues(alpha: 0.7),
                 ),
@@ -207,7 +207,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
               child: Center(
                 child: Text(
                   _formattedTime,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
                     color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -225,7 +225,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
               final selected = m == _selectedMinutes;
               return ChoiceChip(
                 label: Text('${m}m',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: selected ? BrandColors.cream : BrandColors.brownMid,
@@ -258,7 +258,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
                   size: 22,
                 ),
                 label: Text(_isRunning ? 'Pause' : (_hasStarted ? 'Resume' : 'Start'),
-                    style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                    style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                 style: FilledButton.styleFrom(
                   backgroundColor: BrandColors.brown,
                   foregroundColor: BrandColors.cream,
@@ -274,7 +274,7 @@ class _StudyTimerWidgetState extends ConsumerState<StudyTimerWidget> {
                 onPressed: _hasStarted ? _reset : null,
                 icon: const Icon(Icons.refresh_rounded, size: 20),
                 label: Text('Reset',
-                    style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                    style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: BrandColors.brownMid,
                   side: BorderSide(

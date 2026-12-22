@@ -116,7 +116,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
     setState(() => _saved = true);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Saved to favorites', style: GoogleFonts.lora()),
+        content: Text('Saved to favorites', style: GoogleFonts.literata()),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -148,7 +148,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('What do you need a word about?',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurface,
@@ -195,7 +195,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
                 children: _suggestions
                     .map((s) => ActionChip(
                           label: Text(s,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600,
                                 color: BrandColors.gold,
                               )),
@@ -229,7 +229,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(_error!,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               color: Colors.red.shade700,
                             )),
@@ -265,7 +265,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
                                   padding: const EdgeInsets.only(bottom: 12),
                                   child: Text(
                                     'On "$_topic"',
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
                                       color: BrandColors.gold,
@@ -324,7 +324,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
                       icon: Icon(_saved ? Icons.check : Icons.bookmark_add_outlined),
                       label: Text(
                         _saved ? 'Saved' : 'Save',
-                        style: GoogleFonts.lora(fontWeight: FontWeight.w700),
+                        style: GoogleFonts.literata(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -339,7 +339,7 @@ class _PreachTopicScreenState extends ConsumerState<PreachTopicScreen>
                       ),
                       icon: const Icon(Icons.ios_share),
                       label: Text('Share',
-                          style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+                          style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ],

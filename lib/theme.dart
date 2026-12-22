@@ -108,10 +108,11 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
     seedColor: BrandColors.brown,
     brightness: brightness,
   );
-  // Body text stays Lora (brand-defining biblical voice). Display headings
-  // use Playfair Display for a more spiritual nav/AppBar feel — adopted from
-  // the user's proposed AppTheme review.
-  final textTheme = GoogleFonts.loraTextTheme(
+  // Body text: Literata (Google's long-form reading face, commissioned
+  // for Google Books). Same body face across Flutter + chapter template +
+  // welcome page — one scripture register everywhere. Display headings
+  // stay on Cormorant Garamond.
+  final textTheme = GoogleFonts.literataTextTheme(
     isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
   );
   return ThemeData(
@@ -151,7 +152,7 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
         backgroundColor: BrandColors.goldDeep,
         foregroundColor: BrandColors.darkDeep,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-        textStyle: GoogleFonts.lora(
+        textStyle: GoogleFonts.literata(
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
@@ -166,7 +167,7 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
         backgroundColor: BrandColors.goldDeep,
         foregroundColor: BrandColors.darkDeep,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-        textStyle: GoogleFonts.lora(
+        textStyle: GoogleFonts.literata(
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
@@ -180,7 +181,7 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
         foregroundColor: BrandColors.brownDeep,
         side: const BorderSide(color: BrandColors.brownDeep, width: 1.5),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        textStyle: GoogleFonts.lora(
+        textStyle: GoogleFonts.literata(
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
@@ -228,7 +229,7 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
       elevation: 3,
       shadowColor: BrandColors.brown.withValues(alpha: 0.1),
       labelTextStyle: WidgetStatePropertyAll(
-        GoogleFonts.lora(fontSize: 11, fontWeight: FontWeight.w600),
+        GoogleFonts.literata(fontSize: 11, fontWeight: FontWeight.w600),
       ),
     ),
     dividerTheme: DividerThemeData(

@@ -83,7 +83,7 @@ class StartHereScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Start Here',
-            style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
       ),
       body: ListView(
         padding: EdgeInsets.all(
@@ -108,7 +108,7 @@ class StartHereScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(
                   'Welcome to the Bible',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: theme.colorScheme.onSurface),
@@ -117,7 +117,7 @@ class StartHereScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Not sure where to start? Pick a path below.\nEach one is a short guided journey through Scripture.',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 14,
                       color: theme.colorScheme.onSurfaceVariant,
                       height: 1.5),
@@ -179,12 +179,12 @@ class _PathCard extends StatelessWidget {
         leading: Text(path.emoji, style: const TextStyle(fontSize: 28)),
         title: Text(
           path.title,
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
               fontSize: 16, fontWeight: FontWeight.w700),
         ),
         subtitle: Text(
           path.subtitle,
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
               fontSize: 12,
               color: theme.colorScheme.onSurfaceVariant,
               height: 1.4),
@@ -224,7 +224,7 @@ class _PathCard extends StatelessWidget {
                       children: [
                         Text(
                           '${r.book} ${r.chapter}',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: theme.colorScheme.primary,
@@ -233,7 +233,7 @@ class _PathCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           r.description,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

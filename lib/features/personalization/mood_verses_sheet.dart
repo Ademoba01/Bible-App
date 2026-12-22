@@ -233,7 +233,7 @@ class _MoodVersesSheetState extends ConsumerState<_MoodVersesSheet> {
                         const SizedBox(height: 2),
                         Text(
                           'Tap any verse to read it in context',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -256,7 +256,7 @@ class _MoodVersesSheetState extends ConsumerState<_MoodVersesSheet> {
                           const SizedBox(width: 4),
                           Text(
                             'AI tuned',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                               color: meta.tint,
@@ -281,7 +281,7 @@ class _MoodVersesSheetState extends ConsumerState<_MoodVersesSheet> {
                             child: Text(
                               "We couldn't find verses for this mood right now. Try another, or set a Gemini key in Settings to enable AI-tuned picks.",
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 color:
                                     theme.colorScheme.onSurfaceVariant,
                               ),
@@ -379,7 +379,7 @@ class _VerseCard extends StatelessWidget {
                   text,
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     height: 1.45,
                     color: theme.colorScheme.onSurface,

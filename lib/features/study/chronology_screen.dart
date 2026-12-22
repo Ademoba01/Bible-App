@@ -231,7 +231,7 @@ class _IntroCard extends StatelessWidget {
           Text(
             'Walk through Scripture in order — from Creation '
             'to the New Heaven and New Earth.',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 15,
               color: BrandColors.brown.withValues(alpha: 0.85),
               height: 1.5,
@@ -289,7 +289,7 @@ class _IntroCard extends StatelessWidget {
                           Text(
                             'Patriarchs, kings, pharaohs, apostles — '
                             'every named lineage in Scripture',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 12,
                               color: BrandColors.brownMid,
                             ),
@@ -411,7 +411,7 @@ class _EraCard extends StatelessWidget {
                           ),
                           child: Text(
                             '${entry.era.emoji}  ${entry.era.label}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               color: Colors.white,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -445,7 +445,7 @@ class _EraCard extends StatelessWidget {
                         children: [
                           Text(
                             entry.period,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: BrandColors.brownMid,
@@ -453,14 +453,14 @@ class _EraCard extends StatelessWidget {
                           ),
                           Text(
                             '·',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               color: BrandColors.brownMid,
                             ),
                           ),
                           Text(
                             entry.years,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: color,
@@ -471,7 +471,7 @@ class _EraCard extends StatelessWidget {
                       const SizedBox(height: 10),
                       Text(
                         entry.description,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 15,
                           height: 1.55,
                           color: BrandColors.dark,
@@ -496,7 +496,7 @@ class _EraCard extends StatelessWidget {
                             ),
                             label: Text(
                               isSpeaking ? 'Stop' : 'Listen',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600,
                                 color: isSpeaking ? Colors.white : color,
                               ),
@@ -524,7 +524,7 @@ class _EraCard extends StatelessWidget {
                             ),
                             label: Text(
                               'Share story',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600,
                                 color: color,
                               ),
@@ -551,7 +551,7 @@ class _EraCard extends StatelessWidget {
                             ),
                             label: Text(
                               'Open in Maps',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600,
                                 color: color,
                               ),

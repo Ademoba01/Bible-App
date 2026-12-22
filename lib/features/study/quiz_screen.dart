@@ -92,14 +92,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Bible Quiz', style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+        title: Text('Bible Quiz', style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         actions: [
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 16),
               child: Text(
                 '$_correct / $_attempted',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: BrandColors.cream,
@@ -125,7 +125,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   ),
                   child: Text(
                     'Question $questionNum of ${_questions.length}',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: BrandColors.gold.withValues(alpha: 0.9),
@@ -146,7 +146,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   ),
                   child: Text(
                     q.book,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: BrandColors.brownMid,
@@ -201,7 +201,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   // Question text
                   Text(
                     q.question,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 19,
                       fontWeight: FontWeight.w600,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -242,7 +242,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                         const SizedBox(width: 8),
                         Text(
                           'Answer',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                             color: Colors.green,
@@ -253,7 +253,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                     const SizedBox(height: 12),
                     Text(
                       q.answer,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 16,
                         color: isDark ? BrandColors.cream : BrandColors.dark,
                         height: 1.5,
@@ -263,7 +263,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       const SizedBox(height: 16),
                       Text(
                         'Related Verses',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: BrandColors.brownMid,
@@ -296,7 +296,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                                   const SizedBox(width: 5),
                                   Text(
                                     v,
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: isDark
@@ -324,7 +324,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       onPressed: _nextQuestion,
                       icon: const Icon(Icons.close_rounded, size: 18),
                       label: Text('Missed It',
-                          style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                          style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.red.shade400,
                         side: BorderSide(color: Colors.red.withValues(alpha: 0.3)),
@@ -341,7 +341,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       onPressed: _markCorrect,
                       icon: const Icon(Icons.check_rounded, size: 18),
                       label: Text('Got It!',
-                          style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                          style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.green,
                         foregroundColor: Colors.white,
@@ -360,7 +360,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                 onPressed: _revealAnswer,
                 icon: const Icon(Icons.visibility_rounded, size: 20),
                 label: Text('Show Answer',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                         fontSize: 16, fontWeight: FontWeight.w600)),
                 style: FilledButton.styleFrom(
                   backgroundColor: BrandColors.brown,
@@ -382,7 +382,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   onPressed: _nextQuestion,
                   child: Text(
                     'Skip Question',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       color: BrandColors.brownMid,
                       decoration: TextDecoration.underline,

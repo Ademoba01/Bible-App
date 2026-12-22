@@ -18,7 +18,7 @@ class ProfileScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('My Account',
-            style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -55,7 +55,7 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(height: 4),
                 Text(
                   user?.email ?? '',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     color: BrandColors.brownMid,
                   ),
@@ -71,7 +71,7 @@ class ProfileScreen extends ConsumerWidget {
                       border: Border.all(color: BrandColors.gold),
                     ),
                     child: Text('Admin',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: BrandColors.gold,
@@ -166,7 +166,7 @@ class ProfileScreen extends ConsumerWidget {
               },
               icon: const Icon(Icons.logout, color: Colors.red),
               label: Text('Sign Out',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: Colors.red)),
@@ -188,7 +188,7 @@ class ProfileScreen extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         title,
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 16,
           fontWeight: FontWeight.w700,
           color: theme.colorScheme.primary,
@@ -220,10 +220,10 @@ class ProfileScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Edit Name', style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+        title: Text('Edit Name', style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         content: TextField(
           controller: controller,
-          style: GoogleFonts.lora(fontSize: 14),
+          style: GoogleFonts.literata(fontSize: 14),
           decoration: InputDecoration(
             labelText: 'Display Name',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),

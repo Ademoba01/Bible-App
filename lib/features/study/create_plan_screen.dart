@@ -70,7 +70,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
       appBar: AppBar(
         title: Text(
           'Customize Your Plan',
-          style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w600),
         ),
       ),
       body: SingleChildScrollView(
@@ -114,7 +114,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
           children: [
             Text(
               'How many days?',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.primary,
@@ -123,7 +123,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             const SizedBox(height: 4),
             Text(
               'Default: ${widget.template.defaultDays} days',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 13,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -143,7 +143,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                 ),
                 child: Text(
                   '${_selectedDays.round()} days',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurface,
@@ -175,8 +175,8 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('7 days', style: GoogleFonts.lora(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
-                Text('365 days', style: GoogleFonts.lora(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
+                Text('7 days', style: GoogleFonts.literata(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
+                Text('365 days', style: GoogleFonts.literata(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
               ],
             ),
             const SizedBox(height: 16),
@@ -212,7 +212,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                   Expanded(
                     child: Text(
                       "That's about ${_chaptersPerDay.toStringAsFixed(1)} chapters per day",
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.primary,
@@ -234,7 +234,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
     return ActionChip(
       label: Text(
         label,
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 13,
           fontWeight: FontWeight.w600,
           color: isActive ? Colors.white : chipTheme.colorScheme.primary,
@@ -265,7 +265,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
           children: [
             Text(
               "What you'll read",
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.primary,
@@ -298,7 +298,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                           alignment: Alignment.center,
                           child: Text(
                             '${i + 1}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: Color(widget.template.color),
@@ -309,7 +309,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                         Expanded(
                           child: Text(
                             book,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
@@ -317,7 +317,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                         ),
                         Text(
                           '$chapters ${chapters == 1 ? 'chapter' : 'chapters'}',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 13,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -339,7 +339,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
               child: Text(
                 '$totalBooks ${totalBooks == 1 ? 'book' : 'books'}, $_totalChapters total chapters',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: Color(widget.template.color),
@@ -388,7 +388,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
               children: [
                 Text(
                   'Your personalized plan',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 19,
                     fontWeight: FontWeight.w700,
                     color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -432,7 +432,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                   Expanded(
                     child: Text(
                       _paceDescription,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontStyle: FontStyle.italic,
@@ -459,7 +459,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 15,
               fontWeight: FontWeight.w500,
               color: rowIsDark ? BrandColors.cream : BrandColors.dark,
@@ -485,7 +485,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
           ),
           elevation: 4,
           shadowColor: BrandColors.gold.withValues(alpha: 0.4),
-          textStyle: GoogleFonts.lora(
+          textStyle: GoogleFonts.literata(
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
@@ -502,7 +502,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             SnackBar(
               content: Text(
                 'Plan started! Let\u2019s go \uD83C\uDF89',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600),
               ),
               backgroundColor: BrandColors.brown,
               behavior: SnackBarBehavior.floating,
@@ -582,7 +582,7 @@ class _PlanHeaderCard extends StatelessWidget {
                 children: [
                   Text(
                     template.name,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: planColor,
@@ -591,7 +591,7 @@ class _PlanHeaderCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     template.description,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       color: isDark ? Colors.grey[400] : Colors.grey[700],
                       height: 1.4,

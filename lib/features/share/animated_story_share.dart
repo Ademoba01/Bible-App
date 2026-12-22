@@ -316,7 +316,7 @@ class _AnimatedStorySheetState extends State<_AnimatedStorySheet>
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    textStyle: GoogleFonts.lora(
+                    textStyle: GoogleFonts.literata(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                     ),

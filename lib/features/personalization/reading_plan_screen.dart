@@ -122,7 +122,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text('End this plan?', style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+        title: Text('End this plan?', style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         content: Text(
           'You\u2019ll lose your progress. You can always start a new plan.',
           style: GoogleFonts.cormorantGaramond(fontSize: 17),
@@ -154,7 +154,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
     if (!mounted) return;
     if (hit == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Couldn\u2019t open $reference', style: GoogleFonts.lora())),
+        SnackBar(content: Text('Couldn\u2019t open $reference', style: GoogleFonts.literata())),
       );
       return;
     }
@@ -183,7 +183,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
         error: (e, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text('Error loading plan: $e', style: GoogleFonts.lora()),
+            child: Text('Error loading plan: $e', style: GoogleFonts.literata()),
           ),
         ),
         data: (plan) => plan == null ? _buildEmpty(theme) : _buildActive(theme, plan),
@@ -223,7 +223,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                     Icon(Icons.auto_awesome, color: BrandColors.gold, size: 22),
                     const SizedBox(width: 8),
                     Text('A plan, just for you',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: BrandColors.gold,
@@ -234,7 +234,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                 const SizedBox(height: 12),
                 Text(
                   'Build me a plan',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                     color: theme.colorScheme.onSurface,
@@ -276,7 +276,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
                   'OR BUILD YOUR OWN',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.5,
@@ -290,7 +290,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
           const SizedBox(height: 20),
 
           // Goal input
-          Text('Your goal', style: GoogleFonts.lora(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text('Your goal', style: GoogleFonts.literata(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           TextField(
             controller: _goalCtrl,
@@ -319,7 +319,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
           const SizedBox(height: 20),
 
           // Days picker
-          Text('Length', style: GoogleFonts.lora(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text('Length', style: GoogleFonts.literata(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 10,
@@ -327,7 +327,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
             children: [7, 14, 21, 30].map((d) {
               final selected = _days == d;
               return ChoiceChip(
-                label: Text('$d days', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                label: Text('$d days', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                 selected: selected,
                 onSelected: (_) => setState(() => _days = d),
                 selectedColor: BrandColors.gold.withValues(alpha: 0.25),
@@ -359,7 +359,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                   const SizedBox(width: 6),
                   Text(
                     'Add life context (optional)',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -408,7 +408,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(_error!,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 13,
                           color: Colors.red.shade700,
                         )),
@@ -438,7 +438,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                   : const Icon(Icons.auto_awesome),
               label: Text(
                 _generating ? 'Crafting your plan\u2026' : 'Generate',
-                style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.w700),
+                style: GoogleFonts.literata(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -473,7 +473,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                   const SizedBox(width: 8),
                   Text(
                     'Day $today of ${plan.days}',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: BrandColors.gold,
@@ -483,7 +483,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
                   const Spacer(),
                   Text(
                     '$completed / ${plan.days} done',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -538,7 +538,7 @@ class _ReadingPlanScreenState extends ConsumerState<ReadingPlanScreen> {
           onPressed: () => _confirmEndPlan(plan),
           icon: const Icon(Icons.delete_outline),
           label: Text('End plan',
-              style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+              style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
           style: TextButton.styleFrom(foregroundColor: Colors.red.shade400),
         ),
       ],
@@ -600,7 +600,7 @@ class _DayCard extends StatelessWidget {
                 ),
                 child: Text(
                   'DAY ${day.day}',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.4,
@@ -612,7 +612,7 @@ class _DayCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   'TODAY',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     color: BrandColors.gold,
@@ -637,7 +637,7 @@ class _DayCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             day.theme,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 18,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onSurface,
@@ -651,7 +651,7 @@ class _DayCard extends StatelessWidget {
             children: day.verseRefs.map((r) {
               return ActionChip(
                 label: Text(r,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: BrandColors.gold,
@@ -781,7 +781,7 @@ class _FeaturedPlansSection extends ConsumerWidget {
             const SizedBox(width: 8),
             Text(
               'Featured Plans',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.onSurface,
@@ -879,7 +879,7 @@ class _CategoryChip extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 12,
                     fontWeight:
                         selected ? FontWeight.w700 : FontWeight.w600,
@@ -986,7 +986,7 @@ class _PlanCard extends StatelessWidget {
                       plan.subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         height: 1.35,
                         color: theme.colorScheme.onSurfaceVariant,
@@ -1002,7 +1002,7 @@ class _PlanCard extends StatelessWidget {
                       ),
                       child: Text(
                         '${plan.days} days',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: BrandColors.brownDeep,
@@ -1078,7 +1078,7 @@ class _PlanCard extends StatelessWidget {
                               fontWeight: FontWeight.w800,
                             )),
                         Text(plan.subtitle,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                                 fontSize: 13,
                                 color: theme.colorScheme.onSurfaceVariant)),
                       ],
@@ -1102,7 +1102,7 @@ class _PlanCard extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.play_arrow),
                 label: Text('Start ${plan.days}-day plan',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                     )),
@@ -1110,7 +1110,7 @@ class _PlanCard extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             Text('Schedule preview',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontSize: 14, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             ...plan.schedule.map((d) => Padding(
@@ -1138,7 +1138,7 @@ class _PlanCard extends StatelessWidget {
                                 shape: BoxShape.circle,
                               ),
                               child: Text('${d.day}',
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
                                     color: BrandColors.brownDeep,
@@ -1147,7 +1147,7 @@ class _PlanCard extends StatelessWidget {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(d.theme,
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   )),
@@ -1169,7 +1169,7 @@ class _PlanCard extends StatelessWidget {
                                           BorderRadius.circular(6),
                                     ),
                                     child: Text(r,
-                                        style: GoogleFonts.lora(
+                                        style: GoogleFonts.literata(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
                                           color: BrandColors.brownDeep,

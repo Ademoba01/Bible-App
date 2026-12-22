@@ -263,7 +263,7 @@ class _HelpScreenState extends State<HelpScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text('Help & FAQ',
-            style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
@@ -393,7 +393,7 @@ class _ChatTabState extends State<_ChatTab> {
                     onSubmitted: (_) => _send(),
                     decoration: InputDecoration(
                       hintText: 'Ask a question...',
-                      hintStyle: GoogleFonts.lora(fontSize: 14),
+                      hintStyle: GoogleFonts.literata(fontSize: 14),
                       filled: true,
                       fillColor: theme.colorScheme.surfaceContainerHighest,
                       border: OutlineInputBorder(
@@ -403,7 +403,7 @@ class _ChatTabState extends State<_ChatTab> {
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 10),
                     ),
-                    style: GoogleFonts.lora(fontSize: 14),
+                    style: GoogleFonts.literata(fontSize: 14),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -424,7 +424,7 @@ class _ChatTabState extends State<_ChatTab> {
       padding: const EdgeInsets.only(right: 8),
       child: ActionChip(
         label: Text(text,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
                 fontSize: 12, color: theme.colorScheme.primary)),
         backgroundColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
         side: BorderSide(
@@ -458,7 +458,7 @@ class _ChatTabState extends State<_ChatTab> {
         ),
         child: Text(
           msg.text,
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
             fontSize: 14,
             height: 1.5,
             color: msg.isUser
@@ -498,7 +498,7 @@ class _FaqTab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   entry.key,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.primary,
@@ -513,7 +513,7 @@ class _FaqTab extends StatelessWidget {
                   leading: Icon(faq.icon, size: 20, color: BrandColors.brownMid),
                   title: Text(
                     faq.question,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -524,7 +524,7 @@ class _FaqTab extends StatelessWidget {
                   children: [
                     Text(
                       faq.answer,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 13,
                         height: 1.6,
                         color: theme.colorScheme.onSurfaceVariant,

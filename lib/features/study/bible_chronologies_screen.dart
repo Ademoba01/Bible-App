@@ -74,7 +74,7 @@ class BibleChronologiesScreen extends ConsumerWidget {
                   'Roman emperors, high priests, and the Twelve Apostles. '
                   'Tap any chronology to see the full timeline with '
                   'verse links.',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 13,
                     height: 1.5,
                     color: BrandColors.brownMid,
@@ -165,7 +165,7 @@ class _ChronologyCard extends StatelessWidget {
                       chronology.subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         color: BrandColors.brownMid,
                       ),
@@ -180,7 +180,7 @@ class _ChronologyCard extends StatelessWidget {
                       ),
                       child: Text(
                         '${chronology.entries.length} entries  ·  ${chronology.source}',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: BrandColors.brownDeep,
@@ -328,7 +328,7 @@ class _DetailHeader extends StatelessWidget {
                 Expanded(
                   child: Text(
                     chronology.subtitle,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: BrandColors.brownDeep,
@@ -340,7 +340,7 @@ class _DetailHeader extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               'Source: ${chronology.source}',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 11,
                 color: BrandColors.brownMid,
               ),
@@ -441,7 +441,7 @@ class _EntryRow extends StatelessWidget {
                     if (entry.alias != null && entry.alias!.isNotEmpty)
                       Text(
                         entry.alias!,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           fontStyle: FontStyle.italic,
                           color: BrandColors.brownMid,
@@ -461,7 +461,7 @@ class _EntryRow extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         entry.notes!,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 13,
                           height: 1.45,
                           color: BrandColors.brownDeep,
@@ -547,7 +547,7 @@ class _VerseRefChip extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             refStr,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: BrandColors.brownDeep,
@@ -601,7 +601,7 @@ class _Stat extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 11,
           fontWeight: FontWeight.w600,
           color: BrandColors.brownDeep,

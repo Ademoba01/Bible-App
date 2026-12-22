@@ -214,7 +214,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                         Text(
                           'STUDY BIBLE',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: (titleSize * 0.3).clamp(11.0, 14.0),
                             fontWeight: FontWeight.w600,
                             letterSpacing: 4,
@@ -233,7 +233,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                   child: Text(
                     'The Bible that listens\nand speaks your language',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: (screenWidth * 0.042).clamp(14.0, 17.0),
                       color: Colors.white.withValues(alpha: 0.92),
                       height: 1.5,
@@ -284,7 +284,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                               Expanded(
                                 child: Text(
                                   '"God is our refuge and strength, an ever-present help in trouble."',
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 13,
                                     fontStyle: FontStyle.italic,
                                     color: Colors.white.withValues(alpha: 0.8),
@@ -367,7 +367,7 @@ class _TranslationChip extends StatelessWidget {
       ),
       child: Text(
         available ? label : '$label (soon)',
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 12,
           fontWeight: FontWeight.w600,
           color: available
@@ -425,7 +425,7 @@ class _ModeButton extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.dark,
@@ -463,7 +463,7 @@ class _ModeButton extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
@@ -503,7 +503,7 @@ class _FeatureIcon extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           label,
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
             fontSize: 12,
             color: Colors.white.withValues(alpha: 0.85),
           ),

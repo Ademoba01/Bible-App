@@ -209,7 +209,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
               const Icon(Icons.star, size: 10, color: Colors.white),
               const SizedBox(width: 2),
               Text('Premium',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 9,
                       fontWeight: FontWeight.w700,
                       color: Colors.white)),
@@ -224,7 +224,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text('Enhanced',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                   fontSize: 9,
                   fontWeight: FontWeight.w600,
                   color: BrandColors.brown)),
@@ -258,7 +258,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
           const SizedBox(height: 16),
           Text(
             'Voice Selection',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: BrandColors.brown,
@@ -315,7 +315,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
                               category == 'Recommended'
                                   ? 'Recommended (Most Natural)'
                                   : category,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 color: category == 'Recommended'
@@ -333,7 +333,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
                               ),
                               child: Text(
                                 '${grouped[category]!.length}',
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                   color: BrandColors.brown,
@@ -386,7 +386,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
                                 Flexible(
                                   child: Text(
                                     _friendlyName(name),
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 14,
                                       fontWeight: isSelected
                                           ? FontWeight.w700
@@ -402,7 +402,7 @@ class _VoiceSettingsSheetState extends ConsumerState<_VoiceSettingsSheet> {
                             ),
                             subtitle: Text(
                               locale,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 11,
                                 color: BrandColors.brownMid,
                               ),
@@ -517,7 +517,7 @@ class _UpgradeVoiceBanner extends StatelessWidget {
             Expanded(
               child: Text(
                 'Premium voice ready — your narrator sounds natural',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF1B5E20),
@@ -566,7 +566,7 @@ class _UpgradeVoiceBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Upgrade your narrator — free',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: BrandColors.brownDeep,
@@ -580,7 +580,7 @@ class _UpgradeVoiceBanner extends StatelessWidget {
             _isIOS
                 ? 'Apple offers free Premium neural voices that sound like a real person. Download once, works offline forever.'
                 : 'Google offers free High-quality voices that sound much more natural than the default. Download once, works offline forever.',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 12,
               height: 1.35,
               color: BrandColors.brownMid,
@@ -640,7 +640,7 @@ class _UpgradeVoiceBanner extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    textStyle: GoogleFonts.lora(
+                    textStyle: GoogleFonts.literata(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -656,7 +656,7 @@ class _UpgradeVoiceBanner extends StatelessWidget {
                   foregroundColor: BrandColors.brownDeep,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 12, vertical: 10),
-                  textStyle: GoogleFonts.lora(
+                  textStyle: GoogleFonts.literata(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -723,7 +723,7 @@ class _Step extends StatelessWidget {
             child: Center(
               child: Text(
                 n,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: BrandColors.brownDeep,
@@ -737,7 +737,7 @@ class _Step extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 color: BrandColors.brownDeep,
               ),

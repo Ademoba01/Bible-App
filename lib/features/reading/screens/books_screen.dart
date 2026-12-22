@@ -59,7 +59,7 @@ class _BookList extends StatelessWidget {
       itemBuilder: (_, i) {
         final b = books[i];
         return ListTile(
-          title: Text(b.name, style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+          title: Text(b.name, style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () async {
             // Push the chapter picker for this book. The chapter picker
@@ -153,7 +153,7 @@ class _ChapterPickerScreenState extends ConsumerState<_ChapterPickerScreen> {
               const SizedBox(width: 8),
               Text(
                 'Chapter',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.brownDeep,
@@ -204,7 +204,7 @@ class _ChapterPickerScreenState extends ConsumerState<_ChapterPickerScreen> {
                   alignment: Alignment.center,
                   child: Text(
                     '$c',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: BrandColors.brownDeep,
@@ -297,7 +297,7 @@ class _VersePickerScreenState extends ConsumerState<_VersePickerScreen> {
             leading: Icon(Icons.auto_stories, color: BrandColors.gold),
             title: Text(
               'Read whole chapter',
-              style: GoogleFonts.lora(fontWeight: FontWeight.w700),
+              style: GoogleFonts.literata(fontWeight: FontWeight.w700),
             ),
             subtitle: Text('${widget.book} ${widget.chapter} from the top'),
             trailing: const Icon(Icons.chevron_right),
@@ -312,7 +312,7 @@ class _VersePickerScreenState extends ConsumerState<_VersePickerScreen> {
             child: Text(
               '$verseNum',
               textAlign: TextAlign.right,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: BrandColors.gold,
@@ -323,7 +323,7 @@ class _VersePickerScreenState extends ConsumerState<_VersePickerScreen> {
             text,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.lora(fontSize: 14, height: 1.4),
+            style: GoogleFonts.literata(fontSize: 14, height: 1.4),
           ),
           onTap: () => Navigator.of(context).pop(verseNum),
         );

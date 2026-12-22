@@ -89,7 +89,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                       children: [
                         Text(
                           'Cross-references',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.6,
@@ -99,7 +99,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                         const SizedBox(height: 2),
                         Text(
                           sourceRef.id,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             color: theme.colorScheme.onSurface,
@@ -144,7 +144,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       'Could not load cross-references.',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -179,7 +179,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                         ),
                         title: Text(
                           r.ref,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 16,
                             fontWeight:
                                 isTopThree ? FontWeight.w700 : FontWeight.w500,
@@ -188,7 +188,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                         ),
                         subtitle: Text(
                           '${r.votes} ${r.votes == 1 ? "vote" : "votes"}',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -212,7 +212,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
               child: Text(
                 'Treasury of Scripture Knowledge — OpenBible.info (CC BY)',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   color: BrandColors.brownMid.withValues(alpha: 0.7),
                 ),
@@ -293,7 +293,7 @@ class _CrossReferencesSheet extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           target.id,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: BrandColors.brownDeep,
@@ -389,7 +389,7 @@ class _EmptyState extends StatelessWidget {
             Text(
               'No cross-references for this verse yet.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 15,
                 color: theme.colorScheme.onSurfaceVariant,
               ),

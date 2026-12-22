@@ -367,7 +367,7 @@ class _StoryWatermark extends StatelessWidget {
       ),
       child: Text(
         'rhemabibles.com',
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 22,
           color: Colors.white.withOpacity(0.92),
           fontWeight: FontWeight.w500,

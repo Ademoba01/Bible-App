@@ -137,7 +137,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                   const SizedBox(width: 8),
                   Text(
                     'You tapped',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.4,
@@ -149,7 +149,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                     child: Text(
                       '"${widget.word.word}"',
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -188,7 +188,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                   child: Text(
                     translit,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 16,
                       fontStyle: FontStyle.italic,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -219,7 +219,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                       ),
                       child: Text(
                         'Strong\'s $_strongsId',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.3,
@@ -237,7 +237,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                       ),
                       child: Text(
                         pos,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: BrandColors.brown,
@@ -260,7 +260,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                           const SizedBox(width: 4),
                           Text(
                             'Explored ${history.count}×',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: BrandColors.brownMid,
@@ -346,7 +346,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
                 child: Text(
                   definition,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 15,
                     height: 1.55,
                     color: theme.colorScheme.onSurface,
@@ -358,7 +358,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
                 child: Text(
                   'Lexicon entry not available for $_strongsId.',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontStyle: FontStyle.italic,
                     color: theme.colorScheme.onSurfaceVariant,
@@ -402,7 +402,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
                             const SizedBox(width: 6),
                             Text(
                               '${widget.occurrences} ${widget.occurrences == 1 ? "occurrence" : "occurrences"} in $testamentLabel',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: BrandColors.brownMid,
@@ -425,7 +425,7 @@ class _StrongsSheetState extends ConsumerState<_StrongsSheet> {
               child: Text(
                 'STEPBible Tagged ${isHebrew ? "Hebrew OT" : "Greek NT"} — TBES${isHebrew ? "H" : "G"} (CC BY 4.0)',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   color: BrandColors.brownMid.withValues(alpha: 0.7),
                 ),
@@ -621,7 +621,7 @@ class _ActionTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: disabled

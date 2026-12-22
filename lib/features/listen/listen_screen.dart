@@ -705,7 +705,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                 children: [
                   const SizedBox(height: 8),
                   Text('Choose Chapter',
-                      style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+                      style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 16),
                   GridView.count(
                     crossAxisCount: MediaQuery.of(context).size.width < 400 ? 4 : MediaQuery.of(context).size.width < 600 ? 5 : 7,
@@ -857,7 +857,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(loc.book,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                               color: theme.colorScheme.onSurface)),
@@ -887,7 +887,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text('Chapter ${loc.chapter}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                                 color: theme.colorScheme.onSurface)),
@@ -951,7 +951,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                               const SizedBox(width: 6),
                               Text(
                                 _currentSpeedLabel,
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
                                   color: theme.colorScheme.primary,
@@ -990,7 +990,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
               const SizedBox(height: 6),
               Text(
                 'Speech speed  •  tap voice icon to change narrator',
-                style: GoogleFonts.lora(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                style: GoogleFonts.literata(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
               ),
 
               const SizedBox(height: 24),
@@ -1042,7 +1042,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                         _playing
                             ? 'Playing at $_currentSpeedLabel speed — Verse ${_currentVerseIndex + 1}'
                             : 'Paused at Verse ${_resumeFromVerse + 1}',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 12,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -1053,7 +1053,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                           onTap: _stop,
                           child: Text(
                             'Stop',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: theme.colorScheme.error,
@@ -1171,7 +1171,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
               children: [
                 const SizedBox(height: 20),
                 Text('Playback Speed',
-                    style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+                    style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 16),
                 ..._speeds.entries.map((e) {
                   final isSelected = (_speechRate - e.key).abs() < 0.05;
@@ -1182,7 +1182,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                     ),
                     title: Text(
                       e.value,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 18,
                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                         color: isSelected ? theme.colorScheme.primary : null,
@@ -1192,7 +1192,7 @@ class _ListenScreenState extends ConsumerState<ListenScreen>
                       e.key == 0.50 ? 'Normal speed (recommended)' :
                       e.key < 0.50 ? 'Slower — easier to follow' :
                       'Faster — for experienced listeners',
-                      style: GoogleFonts.lora(fontSize: 12),
+                      style: GoogleFonts.literata(fontSize: 12),
                     ),
                     onTap: () {
                       _setSpeed(e.key);
@@ -1245,7 +1245,7 @@ class _ListenBookPickerState extends State<_ListenBookPicker> {
     return Column(
       children: [
         const SizedBox(height: 20),
-        Text('Choose a Book', style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+        Text('Choose a Book', style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1271,7 +1271,7 @@ class _ListenBookPickerState extends State<_ListenBookPicker> {
               final isCurrent = b.name == widget.currentBook;
               return ListTile(
                 title: Text(b.name,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
                       color: isCurrent ? theme.colorScheme.primary : null,
                     )),

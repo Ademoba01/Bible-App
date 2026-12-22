@@ -199,7 +199,7 @@ class _StreakBanner extends StatelessWidget {
                   totalWords == 0
                       ? 'Tap any word in a verse to begin'
                       : '$totalWords ${totalWords == 1 ? 'word' : 'words'} explored',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 12,
                     color: const Color(0xFF5D4037),
                   ),
@@ -280,7 +280,7 @@ class _LexiconTile extends StatelessWidget {
                 lexEntry?.transliteration ?? entry.strongsId,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
                   color: theme.colorScheme.onSurfaceVariant,
@@ -289,7 +289,7 @@ class _LexiconTile extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '${entry.count}×',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.goldDark,
@@ -332,7 +332,7 @@ class _EmptyState extends StatelessWidget {
             Text(
               'Open a verse, tap any word, and the original Greek or Hebrew shows up here.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 14,
                 color: theme.colorScheme.onSurfaceVariant,
               ),

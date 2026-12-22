@@ -85,7 +85,7 @@ class PlanDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.refresh_rounded, size: 18),
             label: Text(
               'Reset Plan',
-              style: GoogleFonts.lora(fontSize: 14),
+              style: GoogleFonts.literata(fontSize: 14),
             ),
             style: TextButton.styleFrom(
               foregroundColor: Colors.redAccent.shade200,
@@ -102,17 +102,17 @@ class PlanDetailScreen extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         title: Text(
           'Reset Plan?',
-          style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w600),
         ),
         content: Text(
           'This will clear all your progress for this plan. This action cannot be undone.',
-          style: GoogleFonts.lora(fontSize: 14),
+          style: GoogleFonts.literata(fontSize: 14),
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Cancel', style: GoogleFonts.lora()),
+            child: Text('Cancel', style: GoogleFonts.literata()),
           ),
           FilledButton(
             onPressed: () {
@@ -123,7 +123,7 @@ class PlanDetailScreen extends ConsumerWidget {
             style: FilledButton.styleFrom(
               backgroundColor: Colors.redAccent.shade200,
             ),
-            child: Text('Reset', style: GoogleFonts.lora()),
+            child: Text('Reset', style: GoogleFonts.literata()),
           ),
         ],
       ),
@@ -197,7 +197,7 @@ class _ProgressHeader extends StatelessWidget {
                     ),
                     Text(
                       '${(value * 100).round()}%',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: scheme.onSurface,
@@ -217,7 +217,7 @@ class _ProgressHeader extends StatelessWidget {
               children: [
                 Text(
                   '$completedCount of $totalDays days completed',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: scheme.onSurface,
@@ -227,7 +227,7 @@ class _ProgressHeader extends StatelessWidget {
                 if (allDone)
                   Text(
                     'Congratulations! You finished!',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF4CAF50),
@@ -236,7 +236,7 @@ class _ProgressHeader extends StatelessWidget {
                 else
                   Text(
                     "You're ${(percent * 100).round()}% through!",
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       color: scheme.onSurface.withValues(alpha: 0.7),
                     ),
@@ -384,7 +384,7 @@ class _DayCardState extends State<_DayCard> with SingleTickerProviderStateMixin 
                                 ),
                                 child: Text(
                                   'TODAY',
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     color: BrandColors.dark,
@@ -396,7 +396,7 @@ class _DayCardState extends State<_DayCard> with SingleTickerProviderStateMixin 
                             ],
                             Text(
                               'Day ${reading.day}',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: widget.scheme.onSurface
@@ -408,7 +408,7 @@ class _DayCardState extends State<_DayCard> with SingleTickerProviderStateMixin 
                         const SizedBox(height: 2),
                         Text(
                           reading.label,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: widget.scheme.onSurface
@@ -480,7 +480,7 @@ class _DayBadge extends StatelessWidget {
           ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
           : Text(
               '$day',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: planColor,

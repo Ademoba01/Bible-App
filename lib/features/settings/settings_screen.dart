@@ -83,9 +83,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: 4),
           SwitchListTile(
             secondary: Icon(Icons.child_care, color: Colors.pink),
-            title: Text('Kids Mode', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+            title: Text('Kids Mode', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text('Fun, colorful interface for young readers',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             value: s.kidsMode,
             onChanged: (v) => n.setKidsMode(v),
           ),
@@ -102,7 +102,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             padding: const EdgeInsets.only(left: 16, top: 8, bottom: 4),
             child: Text(
               'Theme style',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.onSurfaceVariant,
@@ -161,10 +161,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // recognises (Greek/Hebrew) and uses "word study" instead of
             // "scholar" to broaden appeal.
             title: Text('Greek & Hebrew (word study)',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
                 'Tap any English word in a verse to see the original Hebrew or Greek and its lexicon entry',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             value: s.scholarMode,
             onChanged: (v) => n.setScholarMode(v),
           ),
@@ -173,10 +173,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             secondary: Icon(Icons.format_color_text,
                 color: BrandColors.redLetter),
             title: Text('Words of Christ in red',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
                 'Color Christ’s spoken words in the New Testament. 2,058 verses tagged from the public-domain OSIS-tagged KJV.',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             value: s.redLetterMode,
             onChanged: (v) => n.setRedLetterMode(v),
           ),
@@ -184,20 +184,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             secondary: Icon(Icons.format_color_text,
                 color: BrandColors.blueLetter),
             title: Text('God’s direct speech in blue',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
                 'Color the Decalogue, prophetic oracles (“Thus saith the LORD”), and other direct divine speech.',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             value: s.blueLetterMode,
             onChanged: (v) => n.setBlueLetterMode(v),
           ),
           ListTile(
             leading: Icon(Icons.menu_book_rounded, color: BrandColors.gold),
             title: Text('My Lexicon',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
                 'Wall of every word you’ve explored, with your word streak',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -208,10 +208,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.note_alt_outlined, color: BrandColors.gold),
             title: Text('Sermon Notes',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
                 'Collect Strong’s insights into named sermon series',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -267,7 +267,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         children: [
                           const SizedBox(height: 20),
                           Text('Switch Translation',
-                              style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+                              style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
                           const SizedBox(height: 8),
                           Expanded(
                             child: ListView(
@@ -277,7 +277,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   Padding(
                                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                                     child: Text(lang,
-                                        style: GoogleFonts.lora(
+                                        style: GoogleFonts.literata(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
                                           color: theme.colorScheme.primary,
@@ -335,7 +335,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.only(left: 16, top: 8, bottom: 4),
             child: Text('AI Features',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurfaceVariant)),
@@ -345,7 +345,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: Text(
               'Online mode uses Google Gemini for smarter quizzes and verse discovery. '
               'Offline mode uses built-in keyword matching \u2014 no internet needed.',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -354,14 +354,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.auto_awesome, color: BrandColors.gold),
             title: Text('AI Mode',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
               s.aiMode == AiMode.online
                   ? 'Always use online AI'
                   : s.aiMode == AiMode.offline
                       ? 'Always use offline mode'
                       : 'Auto (online when available)',
-              style: GoogleFonts.lora(fontSize: 12),
+              style: GoogleFonts.literata(fontSize: 12),
             ),
             trailing: DropdownButton<AiMode>(
               value: s.aiMode,
@@ -380,10 +380,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ExpansionTile(
             leading: Icon(Icons.tune, size: 20, color: theme.colorScheme.onSurfaceVariant),
             title: Text('Advanced',
-                style: GoogleFonts.lora(fontSize: 14, color: theme.colorScheme.onSurfaceVariant)),
+                style: GoogleFonts.literata(fontSize: 14, color: theme.colorScheme.onSurfaceVariant)),
             subtitle: Text(
               s.geminiApiKey.isNotEmpty ? 'API key configured' : 'Set up API key',
-              style: GoogleFonts.lora(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+              style: GoogleFonts.literata(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
             ),
             children: [
               Padding(
@@ -391,12 +391,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 child: TextField(
                   controller: _apiKeyController,
                   obscureText: !_apiKeyVisible,
-                  style: GoogleFonts.lora(fontSize: 14),
+                  style: GoogleFonts.literata(fontSize: 14),
                   decoration: InputDecoration(
                     labelText: 'Gemini API Key',
-                    labelStyle: GoogleFonts.lora(),
+                    labelStyle: GoogleFonts.literata(),
                     hintText: 'Paste your API key here',
-                    hintStyle: GoogleFonts.lora(fontSize: 13),
+                    hintStyle: GoogleFonts.literata(fontSize: 13),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -452,7 +452,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           : const Icon(Icons.wifi_tethering, size: 18),
                       label: Text(
                         'Test connection',
-                        style: GoogleFonts.lora(fontSize: 13),
+                        style: GoogleFonts.literata(fontSize: 13),
                       ),
                       onPressed: _testingConnection || s.geminiApiKey.isEmpty
                           ? null
@@ -463,7 +463,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       Expanded(
                         child: Text(
                           _connectionResult!,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             color: _connectionResult!.contains('successfully')
                                 ? Colors.green.shade700
@@ -478,7 +478,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: Text(
                   'Get a free API key at ai.google.dev',
-                  style: GoogleFonts.lora(fontSize: 11, color: theme.colorScheme.onSurfaceVariant),
+                  style: GoogleFonts.literata(fontSize: 11, color: theme.colorScheme.onSurfaceVariant),
                 ),
               ),
               const SizedBox(height: 8),
@@ -490,7 +490,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.only(left: 16, top: 8, bottom: 4),
             child: Text('Notifications',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurfaceVariant)),
@@ -498,9 +498,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.notifications_outlined, color: theme.colorScheme.primary),
             title: Text('Daily Verse Reminder',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text('Get your verse of the day each morning',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             trailing: Switch(
               value: _dailyVerseEnabled,
               onChanged: (v) async {
@@ -519,9 +519,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.school_outlined, color: theme.colorScheme.primary),
             title: Text('Study Plan Reminder',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text('Don\'t break your reading streak',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             trailing: Switch(
               value: _studyReminderEnabled,
               onChanged: (v) async {
@@ -557,9 +557,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
                 title: Text(auth.profile?.displayName ?? auth.user?.displayName ?? 'User',
-                    style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                    style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                 subtitle: Text(auth.user?.email ?? '',
-                    style: GoogleFonts.lora(fontSize: 12)),
+                    style: GoogleFonts.literata(fontSize: 12)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
                   context,
@@ -570,9 +570,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             return ListTile(
               leading: Icon(Icons.person_outline, color: theme.colorScheme.primary),
               title: Text('Sign In / Sign Up',
-                  style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                  style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
               subtitle: Text('Save your progress and sync across devices',
-                  style: GoogleFonts.lora(fontSize: 12)),
+                  style: GoogleFonts.literata(fontSize: 12)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
                 context,
@@ -587,7 +587,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.only(left: 16, top: 8, bottom: 4),
             child: Text('Developer',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurfaceVariant)),
@@ -595,10 +595,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.api, color: BrandColors.gold),
             title: Text('API Documentation',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text(
               'Integrate daily verse, search & more into your website or app',
-              style: GoogleFonts.lora(fontSize: 12),
+              style: GoogleFonts.literata(fontSize: 12),
             ),
             trailing: const Icon(Icons.open_in_new, size: 18),
             onTap: () => launchUrl(
@@ -609,7 +609,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.code, color: theme.colorScheme.primary),
             title: Text('API Base URL',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: SelectableText(
               'https://rhemabibles.com/api',
               style: GoogleFonts.sourceCodePro(fontSize: 13),
@@ -634,7 +634,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: Text(
               'Free, no API key required. Endpoints: /api/daily-verse, '
               '/api/random-verse, /api/verse, /api/search, /api/topics, /api/books',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 11,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -645,9 +645,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.help_outline, color: theme.colorScheme.primary),
             title: Text('Help & FAQ',
-                style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             subtitle: Text('Learn how to use the app, ask questions',
-                style: GoogleFonts.lora(fontSize: 12)),
+                style: GoogleFonts.literata(fontSize: 12)),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.push(
               context,
@@ -728,7 +728,7 @@ class _ThemeStyleCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: foregroundColor,
@@ -749,7 +749,7 @@ class _ThemeStyleCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 blurb,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   color: foregroundColor.withValues(alpha: 0.7),
                 ),

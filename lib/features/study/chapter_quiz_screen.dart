@@ -510,7 +510,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                       Expanded(
                         child: Text(
                           reference,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: BrandColors.brownDeep,
@@ -558,7 +558,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
         foregroundColor: Colors.white,
         title: Text(
           '${widget.book} ${widget.chapter} Quiz',
-          style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w600),
         ),
         actions: [
           if (!_loading && _questions.isNotEmpty)
@@ -582,7 +582,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                   const SizedBox(width: 4),
                   Text(
                     _isAiQuiz ? 'AI Quiz' : 'Standard',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: _isAiQuiz ? BrandColors.goldLight : Colors.white70,
@@ -601,7 +601,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                   CircularProgressIndicator(color: primaryBrown),
                   const SizedBox(height: 16),
                   Text('Generating questions...',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                           fontSize: 16, color: primaryBrown)),
                 ],
               ),
@@ -611,7 +611,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                   child: Padding(
                     padding: const EdgeInsets.all(32),
                     child: Text(_error!,
-                        style: GoogleFonts.lora(fontSize: 16),
+                        style: GoogleFonts.literata(fontSize: 16),
                         textAlign: TextAlign.center),
                   ),
                 )
@@ -627,7 +627,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                             const SizedBox(height: 16),
                             Text(
                               'Not enough verse content to generate questions for this chapter.',
-                              style: GoogleFonts.lora(fontSize: 16),
+                              style: GoogleFonts.literata(fontSize: 16),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 24),
@@ -667,7 +667,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
               children: [
                 Text(
                   'Question ${_currentIndex + 1} of $total',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: primaryBrown,
@@ -676,7 +676,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                 const Spacer(),
                 Text(
                   'Score: $_score',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: gold.withValues(alpha: 0.9),
@@ -711,7 +711,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       q.question,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 17,
                         height: 1.5,
                         color: isDark ? Colors.white : primaryBrown,
@@ -784,7 +784,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                         Expanded(
                           child: Text(
                             option,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 15,
                               color: textColor,
                               fontWeight: isSelected || (_answered && isCorrect)
@@ -815,7 +815,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                   _selectedAnswer == q.correctAnswer
                       ? 'Correct! (Verse ${q.verseRef})'
                       : 'The answer was from Verse ${q.verseRef}',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontStyle: FontStyle.italic,
                     color: _selectedAnswer == q.correctAnswer
@@ -846,7 +846,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
                         Expanded(
                           child: Text(
                             q.explanation!,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 13,
                               height: 1.4,
                               color: isDark ? Colors.white70 : primaryBrown,
@@ -897,7 +897,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
             const SizedBox(height: 24),
             Text(
               '$_score / $total',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 48,
                 fontWeight: FontWeight.bold,
                 color: primaryBrown,
@@ -905,7 +905,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
             ),
             Text(
               '$percent% correct',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 18,
                 color: primaryBrown.withValues(alpha: 0.7),
               ),
@@ -913,7 +913,7 @@ class _ChapterQuizScreenState extends ConsumerState<ChapterQuizScreen>
             const SizedBox(height: 16),
             Text(
               message,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 18,
                 fontStyle: FontStyle.italic,
                 color: isDark ? Colors.white70 : primaryBrown,
@@ -1035,7 +1035,7 @@ class _CorrectionsSheet extends StatelessWidget {
               ),
               Text(
                 '$correctCount / ${questions.length} correct',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 13,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -1090,7 +1090,7 @@ class _CorrectionsSheet extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             'Question ${i + 1}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
@@ -1102,7 +1102,7 @@ class _CorrectionsSheet extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         q.question,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 15,
                           height: 1.4,
                           fontWeight: FontWeight.w600,
@@ -1113,7 +1113,7 @@ class _CorrectionsSheet extends StatelessWidget {
                       if (chose == null) ...[
                         Text(
                           'Not answered',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 13,
                             fontStyle: FontStyle.italic,
                             color: theme.colorScheme.onSurfaceVariant,
@@ -1155,7 +1155,7 @@ class _CorrectionsSheet extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   q.explanation!,
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 12,
                                     fontStyle: FontStyle.italic,
                                     height: 1.4,
@@ -1203,7 +1203,7 @@ class _CorrectionsSheet extends StatelessWidget {
                                     const SizedBox(width: 6),
                                     Text(
                                       chipLabel,
-                                      style: GoogleFonts.lora(
+                                      style: GoogleFonts.literata(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
                                         color: BrandColors.brownDeep,
@@ -1255,7 +1255,7 @@ class _AnswerRow extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             '$label:',
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: color,
@@ -1265,7 +1265,7 @@ class _AnswerRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 13,
                 color: const Color(0xFF3E2723),
               ),

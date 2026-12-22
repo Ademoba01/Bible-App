@@ -27,7 +27,7 @@ class BookmarksScreen extends ConsumerWidget {
                     const SizedBox(height: 16),
                     Text(
                       'No bookmarks yet',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -37,7 +37,7 @@ class BookmarksScreen extends ConsumerWidget {
                     Text(
                       'While reading, tap any verse to bookmark it',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 15,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

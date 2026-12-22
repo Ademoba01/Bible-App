@@ -143,7 +143,7 @@ class StudyScreen extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Text(
                     'Browse Plans',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -289,7 +289,7 @@ class StudyScreen extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Text(
                     'Quick Stats',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -417,7 +417,7 @@ class _HeaderCard extends StatelessWidget {
       children: [
         Text(
           'Your Study Journey',
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
             fontSize: 26,
             fontWeight: FontWeight.w700,
             color: BrandColors.cream,
@@ -431,7 +431,7 @@ class _HeaderCard extends StatelessWidget {
             Expanded(
               child: Text(
                 'Start your Bible journey today',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 16,
                   color: BrandColors.cream.withValues(alpha: 0.85),
                   fontStyle: FontStyle.italic,
@@ -443,7 +443,7 @@ class _HeaderCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           'Pick a reading plan below and grow in the Word every day.',
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
             fontSize: 13,
             color: BrandColors.cream.withValues(alpha: 0.65),
           ),
@@ -470,7 +470,7 @@ class _HeaderCard extends StatelessWidget {
             child: Center(
               child: Text(
                 '$pct%',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.gold,
@@ -487,7 +487,7 @@ class _HeaderCard extends StatelessWidget {
             children: [
               Text(
                 'Your Study Journey',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 14,
                   color: BrandColors.cream.withValues(alpha: 0.7),
                 ),
@@ -495,7 +495,7 @@ class _HeaderCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 planName ?? '',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.cream,
@@ -506,7 +506,7 @@ class _HeaderCard extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 '$completedDays of $totalDays days completed',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 13,
                   color: BrandColors.cream.withValues(alpha: 0.75),
                 ),
@@ -673,7 +673,7 @@ class _TodayReadingCard extends StatelessWidget {
                         ),
                         child: Text(
                           'Day $dayOfPlan',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: BrandColors.gold.withValues(alpha: 0.9),
@@ -697,7 +697,7 @@ class _TodayReadingCard extends StatelessWidget {
                               const SizedBox(width: 4),
                               Text(
                                 'Complete',
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.green,
@@ -713,7 +713,7 @@ class _TodayReadingCard extends StatelessWidget {
                   // "Today's Reading" label
                   Text(
                     "Today's Reading",
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       color: isDark
                           ? BrandColors.cream.withValues(alpha: 0.55)
@@ -723,7 +723,7 @@ class _TodayReadingCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     reading.label,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -794,7 +794,7 @@ class _TodayReadingCard extends StatelessWidget {
                       onPressed: onViewPlan,
                       child: Text(
                         'View Full Plan',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: BrandColors.brownMid,
@@ -865,7 +865,7 @@ class _PlanTemplateCard extends StatelessWidget {
               // Name
               Text(
                 template.name,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
@@ -886,7 +886,7 @@ class _PlanTemplateCard extends StatelessWidget {
                 ),
                 child: Text(
                   '${template.defaultDays} days',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withValues(alpha: 0.9),
@@ -898,7 +898,7 @@ class _PlanTemplateCard extends StatelessWidget {
               // Description snippet
               Text(
                 template.description,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 11,
                   color: Colors.white.withValues(alpha: 0.7),
                   height: 1.3,
@@ -980,7 +980,7 @@ class _ExploreMapsCard extends StatelessWidget {
                 children: [
                   Text(
                     'Explore Bible Maps',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -989,7 +989,7 @@ class _ExploreMapsCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Walk the ancient paths',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontStyle: FontStyle.italic,
                       color: isDark
@@ -1082,7 +1082,7 @@ class _StudyToolCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: isDark ? BrandColors.cream : BrandColors.dark,
@@ -1091,7 +1091,7 @@ class _StudyToolCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 13,
                       fontStyle: FontStyle.italic,
                       color: isDark
@@ -1212,7 +1212,7 @@ class _StatTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             value,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: isDark ? BrandColors.gold : BrandColors.brown,
@@ -1222,7 +1222,7 @@ class _StatTile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 11,
               color: isDark
                   ? BrandColors.cream.withValues(alpha: 0.55)

@@ -177,10 +177,10 @@ class _CommunityScreenState extends State<CommunityScreen>
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Community', style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+        title: Text('Community', style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         bottom: TabBar(
           controller: _tabController,
-          labelStyle: GoogleFonts.lora(fontWeight: FontWeight.w600, fontSize: 13),
+          labelStyle: GoogleFonts.literata(fontWeight: FontWeight.w600, fontSize: 13),
           tabs: const [
             Tab(text: 'Study Materials'),
             Tab(text: 'Hymns'),
@@ -261,7 +261,7 @@ class _StudyMaterialsTabState extends State<_StudyMaterialsTab>
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: FilterChip(
-                  label: Text(cat, style: GoogleFonts.lora(fontSize: 12)),
+                  label: Text(cat, style: GoogleFonts.literata(fontSize: 12)),
                   selected: selected,
                   onSelected: (_) {
                     setState(() => _selectedCategory = cat);
@@ -284,7 +284,7 @@ class _StudyMaterialsTabState extends State<_StudyMaterialsTab>
                       ? Center(
                           child: Text(
                             'No study materials found.',
-                            style: GoogleFonts.lora(color: theme.colorScheme.outline),
+                            style: GoogleFonts.literata(color: theme.colorScheme.outline),
                           ),
                         )
                       : RefreshIndicator(
@@ -343,7 +343,7 @@ class _StudyMaterialCard extends StatelessWidget {
                   if (material.date != null)
                     Text(
                       material.date!,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         color: theme.colorScheme.outline,
                       ),
@@ -353,12 +353,12 @@ class _StudyMaterialCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 material.title,
-                style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.w700),
+                style: GoogleFonts.literata(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 4),
               Text(
                 'By ${material.author}',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 13,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -378,7 +378,7 @@ class _StudyMaterialCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           material.memoryVerse!,
-                          style: GoogleFonts.lora(fontStyle: FontStyle.italic, fontSize: 13),
+                          style: GoogleFonts.literata(fontStyle: FontStyle.italic, fontSize: 13),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -493,7 +493,7 @@ class _StudyMaterialDetailState extends State<_StudyMaterialDetail> {
                 appBar: AppBar(
                   title: Text(
                     _material.category,
-                    style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+                    style: GoogleFonts.literata(fontWeight: FontWeight.w600),
                   ),
                   bottom: PreferredSize(
                     preferredSize: const Size.fromHeight(3),
@@ -595,19 +595,19 @@ class _ArticleBody extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           material.title,
-          style: GoogleFonts.lora(fontSize: 24, fontWeight: FontWeight.w700),
+          style: GoogleFonts.literata(fontSize: 24, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 4),
         Text(
           'By ${material.author}',
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
               fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
         ),
         if (material.date != null) ...[
           const SizedBox(height: 4),
           Text(
             material.date!,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
                 fontSize: 13, color: theme.colorScheme.outline),
           ),
         ],
@@ -628,7 +628,7 @@ class _ArticleBody extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   'Bible Reading: ${material.bibleReading}',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ],
@@ -654,7 +654,7 @@ class _ArticleBody extends StatelessWidget {
                 Expanded(
                   child: Text(
                     material.memoryVerse!,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                         fontStyle: FontStyle.italic,
                         fontSize: 15,
                         height: 1.5),
@@ -667,7 +667,7 @@ class _ArticleBody extends StatelessWidget {
         const Divider(height: 32),
         Text(
           material.content,
-          style: GoogleFonts.lora(fontSize: 16, height: 1.7),
+          style: GoogleFonts.literata(fontSize: 16, height: 1.7),
         ),
       ],
     );
@@ -728,7 +728,7 @@ class _ArticleListPanelState extends State<_ArticleListPanel> {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
               'All articles',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.onSurface,
@@ -746,7 +746,7 @@ class _ArticleListPanelState extends State<_ArticleListPanel> {
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
                     child: Text(
                       entry.key,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
@@ -766,7 +766,7 @@ class _ArticleListPanelState extends State<_ArticleListPanel> {
                         m.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 14,
                           fontWeight: isCurrent
                               ? FontWeight.w700
@@ -777,7 +777,7 @@ class _ArticleListPanelState extends State<_ArticleListPanel> {
                       subtitle: m.date != null
                           ? Text(
                               m.date!,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 11,
                                 color: theme.colorScheme.outline,
                               ),
@@ -835,7 +835,7 @@ class _PrevNextBar extends StatelessWidget {
             const Spacer(),
             Text(
               '${currentIndex + 1} / $total',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: theme.colorScheme.onSurfaceVariant,
@@ -928,7 +928,7 @@ class _HymnsTabState extends State<_HymnsTab> with AutomaticKeepAliveClientMixin
             onSubmitted: (_) => _loadData(),
             decoration: InputDecoration(
               hintText: 'Search hymns...',
-              hintStyle: GoogleFonts.lora(fontSize: 14),
+              hintStyle: GoogleFonts.literata(fontSize: 14),
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchCtrl.text.isNotEmpty
                   ? IconButton(
@@ -961,7 +961,7 @@ class _HymnsTabState extends State<_HymnsTab> with AutomaticKeepAliveClientMixin
                       ? Center(
                           child: Text(
                             'No hymns found.',
-                            style: GoogleFonts.lora(color: theme.colorScheme.outline),
+                            style: GoogleFonts.literata(color: theme.colorScheme.outline),
                           ),
                         )
                       : RefreshIndicator(
@@ -995,7 +995,7 @@ class _HymnCard extends StatelessWidget {
                 backgroundColor: theme.colorScheme.primaryContainer,
                 child: Text(
                   '${hymn.number}',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: theme.colorScheme.onPrimaryContainer,
@@ -1008,12 +1008,12 @@ class _HymnCard extends StatelessWidget {
               ),
         title: Text(
           hymn.title,
-          style: GoogleFonts.lora(fontWeight: FontWeight.w600, fontSize: 15),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w600, fontSize: 15),
         ),
         subtitle: Text(
           [if (hymn.author != null) hymn.author!, if (hymn.year != null) '${hymn.year}']
               .join(' \u00b7 '),
-          style: GoogleFonts.lora(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+          style: GoogleFonts.literata(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
         ),
         trailing: Icon(Icons.chevron_right, color: theme.colorScheme.outline),
         onTap: () => Navigator.push(
@@ -1047,7 +1047,7 @@ class _HymnDetail extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           hymn.number != null ? 'Hymn ${hymn.number}' : 'Hymn',
-          style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w600),
         ),
         actions: [
           IconButton(
@@ -1063,13 +1063,13 @@ class _HymnDetail extends StatelessWidget {
           children: [
             Text(
               hymn.title,
-              style: GoogleFonts.lora(fontSize: 24, fontWeight: FontWeight.w700),
+              style: GoogleFonts.literata(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
               [if (hymn.author != null) hymn.author!, if (hymn.year != null) '${hymn.year}']
                   .join(' \u00b7 '),
-              style: GoogleFonts.lora(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
+              style: GoogleFonts.literata(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
             ),
             const Divider(height: 32),
             ...verses.asMap().entries.map(
@@ -1089,7 +1089,7 @@ class _HymnDetail extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           e.value,
-                          style: GoogleFonts.lora(fontSize: 17, height: 1.6),
+                          style: GoogleFonts.literata(fontSize: 17, height: 1.6),
                         ),
                       ],
                     ),
@@ -1184,7 +1184,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
             children: [
               Text(
                 'Share with the Community',
-                style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700),
+                style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
@@ -1192,7 +1192,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
                 controller: titleCtrl,
                 decoration: InputDecoration(
                   labelText: 'Title',
-                  labelStyle: GoogleFonts.lora(),
+                  labelStyle: GoogleFonts.literata(),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
@@ -1201,7 +1201,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
                 initialValue: category,
                 decoration: InputDecoration(
                   labelText: 'Category',
-                  labelStyle: GoogleFonts.lora(),
+                  labelStyle: GoogleFonts.literata(),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 items: ['Devotionals', 'Testimonies', 'Study Material', 'Discussion']
@@ -1215,7 +1215,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
                 maxLines: 5,
                 decoration: InputDecoration(
                   labelText: 'Content',
-                  labelStyle: GoogleFonts.lora(),
+                  labelStyle: GoogleFonts.literata(),
                   alignLabelWithHint: true,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -1223,7 +1223,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
               const SizedBox(height: 16),
               FilledButton.icon(
                 icon: const Icon(Icons.send),
-                label: Text('Submit', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                label: Text('Submit', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                 onPressed: () async {
                   if (titleCtrl.text.trim().isEmpty || contentCtrl.text.trim().isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -1279,7 +1279,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: FilterChip(
-                      label: Text(cat, style: GoogleFonts.lora(fontSize: 12)),
+                      label: Text(cat, style: GoogleFonts.literata(fontSize: 12)),
                       selected: selected,
                       onSelected: (_) {
                         setState(() => _selectedCategory = cat);
@@ -1302,7 +1302,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
                           ? Center(
                               child: Text(
                                 'No posts yet. Be the first to share!',
-                                style: GoogleFonts.lora(color: theme.colorScheme.outline),
+                                style: GoogleFonts.literata(color: theme.colorScheme.outline),
                               ),
                             )
                           : RefreshIndicator(
@@ -1325,7 +1325,7 @@ class _ShareTabState extends State<_ShareTab> with AutomaticKeepAliveClientMixin
           child: FloatingActionButton.extended(
             heroTag: 'community_fab',
             icon: const Icon(Icons.edit),
-            label: Text('Share', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+            label: Text('Share', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
             onPressed: _showCreatePostDialog,
           ),
         ),
@@ -1363,20 +1363,20 @@ class _PostCard extends StatelessWidget {
                   if (post.createdAt.isNotEmpty)
                     Text(
                       _formatDate(post.createdAt),
-                      style: GoogleFonts.lora(fontSize: 11, color: theme.colorScheme.outline),
+                      style: GoogleFonts.literata(fontSize: 11, color: theme.colorScheme.outline),
                     ),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
                 post.title,
-                style: GoogleFonts.lora(fontSize: 16, fontWeight: FontWeight.w700),
+                style: GoogleFonts.literata(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               if (post.authorName != null && post.authorName!.isNotEmpty) ...[
                 const SizedBox(height: 2),
                 Text(
                   'By ${post.authorName}',
-                  style: GoogleFonts.lora(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                  style: GoogleFonts.literata(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
                 ),
               ],
               const SizedBox(height: 8),
@@ -1384,7 +1384,7 @@ class _PostCard extends StatelessWidget {
                 post.content,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.lora(fontSize: 14, height: 1.5, color: theme.colorScheme.onSurface),
+                style: GoogleFonts.literata(fontSize: 14, height: 1.5, color: theme.colorScheme.onSurface),
               ),
               const SizedBox(height: 12),
               Row(
@@ -1402,7 +1402,7 @@ class _PostCard extends StatelessWidget {
                         children: [
                           Icon(Icons.favorite_border, size: 18, color: theme.colorScheme.primary),
                           const SizedBox(width: 4),
-                          Text('${post.likesCount}', style: GoogleFonts.lora(fontSize: 13)),
+                          Text('${post.likesCount}', style: GoogleFonts.literata(fontSize: 13)),
                         ],
                       ),
                     ),
@@ -1413,7 +1413,7 @@ class _PostCard extends StatelessWidget {
                     children: [
                       Icon(Icons.visibility_outlined, size: 18, color: theme.colorScheme.outline),
                       const SizedBox(width: 4),
-                      Text('${post.viewsCount}', style: GoogleFonts.lora(fontSize: 13)),
+                      Text('${post.viewsCount}', style: GoogleFonts.literata(fontSize: 13)),
                     ],
                   ),
                 ],
@@ -1435,7 +1435,7 @@ class _PostDetail extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Post', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+        title: Text('Post', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -1446,7 +1446,7 @@ class _PostDetail extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               post.title,
-              style: GoogleFonts.lora(fontSize: 24, fontWeight: FontWeight.w700),
+              style: GoogleFonts.literata(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 4),
             Text(
@@ -1454,12 +1454,12 @@ class _PostDetail extends StatelessWidget {
                 if (post.authorName != null) 'By ${post.authorName}',
                 if (post.createdAt.isNotEmpty) _formatDate(post.createdAt),
               ].join(' \u00b7 '),
-              style: GoogleFonts.lora(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
+              style: GoogleFonts.literata(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
             ),
             const Divider(height: 32),
             Text(
               post.content,
-              style: GoogleFonts.lora(fontSize: 16, height: 1.7),
+              style: GoogleFonts.literata(fontSize: 16, height: 1.7),
             ),
           ],
         ),
@@ -1495,7 +1495,7 @@ Widget _sourceBadge(String category) {
     ),
     child: Text(
       category,
-      style: GoogleFonts.lora(
+      style: GoogleFonts.literata(
         fontSize: 11,
         fontWeight: FontWeight.w700,
         color: color,
@@ -1530,7 +1530,7 @@ Widget _postCategoryBadge(String category) {
     ),
     child: Text(
       category,
-      style: GoogleFonts.lora(
+      style: GoogleFonts.literata(
         fontSize: 11,
         fontWeight: FontWeight.w700,
         color: color,
@@ -1569,18 +1569,18 @@ class _OfflineFallback extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               'Connect to explore',
-              style: GoogleFonts.lora(fontSize: 18, fontWeight: FontWeight.w600),
+              style: GoogleFonts.literata(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Text(
               'Community features require an internet connection.',
-              style: GoogleFonts.lora(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
+              style: GoogleFonts.literata(fontSize: 14, color: theme.colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
               icon: const Icon(Icons.refresh),
-              label: Text('Try Again', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+              label: Text('Try Again', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
               onPressed: onRetry,
             ),
           ],

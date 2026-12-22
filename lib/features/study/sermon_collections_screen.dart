@@ -90,7 +90,7 @@ class SermonCollectionsScreen extends ConsumerWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     '${c.insights.length} ${c.insights.length == 1 ? "insight" : "insights"}',
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 12,
                                       color:
                                           theme.colorScheme.onSurfaceVariant,
@@ -222,7 +222,7 @@ class _Empty extends StatelessWidget {
             Text(
               'Tap the + button to create one. While studying a verse, tap a word and "Add to sermon" to drop the insight here.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                   fontSize: 14,
                   color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -282,7 +282,7 @@ class SermonCollectionDetailScreen extends ConsumerWidget {
                 child: Text(
                   'No insights yet.\nTap a word in any verse and choose "Add to sermon" to drop it here.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 14,
                       color: theme.colorScheme.onSurfaceVariant),
                 ),
@@ -327,7 +327,7 @@ class SermonCollectionDetailScreen extends ConsumerWidget {
                               ),
                               child: Text(
                                 insight.strongsId,
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: BrandColors.brownDeep,
@@ -337,7 +337,7 @@ class SermonCollectionDetailScreen extends ConsumerWidget {
                             const SizedBox(width: 8),
                             Text(
                               insight.verseRef,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: theme.colorScheme.primary,
@@ -346,7 +346,7 @@ class SermonCollectionDetailScreen extends ConsumerWidget {
                             const Spacer(),
                             Text(
                               '"${insight.word}"',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 12,
                                 fontStyle: FontStyle.italic,
                                 color: theme.colorScheme.onSurfaceVariant,
@@ -358,7 +358,7 @@ class SermonCollectionDetailScreen extends ConsumerWidget {
                           const SizedBox(height: 8),
                           Text(
                             insight.note,
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 14,
                               height: 1.4,
                               color: theme.colorScheme.onSurface,

@@ -57,10 +57,10 @@ class _PrayerWallScreenState extends ConsumerState<PrayerWallScreen>
         ],
         bottom: TabBar(
           controller: _tabs,
-          labelStyle: GoogleFonts.lora(
+          labelStyle: GoogleFonts.literata(
               fontWeight: FontWeight.w700, fontSize: 15),
           unselectedLabelStyle:
-              GoogleFonts.lora(fontWeight: FontWeight.w500, fontSize: 15),
+              GoogleFonts.literata(fontWeight: FontWeight.w500, fontSize: 15),
           indicatorColor: BrandColors.gold,
           indicatorWeight: 3,
           // High-contrast labels against the brown AppBar — was previously
@@ -101,7 +101,7 @@ class _PrayerWallScreenState extends ConsumerState<PrayerWallScreen>
         backgroundColor: BrandColors.brown,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
-        label: Text('Add', style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+        label: Text('Add', style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
       ),
     );
   }
@@ -164,7 +164,7 @@ class _StatsStrip extends StatelessWidget {
           Expanded(
             child: Text(
               '$open open, $answered answered.',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: BrandColors.brown,
@@ -201,7 +201,7 @@ class _PrayerList extends StatelessWidget {
           child: Text(
             'Could not load prayers.\n$e',
             textAlign: TextAlign.center,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 14,
               color: Theme.of(context).colorScheme.error,
             ),
@@ -248,7 +248,7 @@ class _EmptyState extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
                 color: BrandColors.brown,
@@ -302,7 +302,7 @@ class _PrayerCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       prayer.title,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.brown,
@@ -319,7 +319,7 @@ class _PrayerCard extends StatelessWidget {
                   prayer.body,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     height: 1.4,
                     color: Colors.brown.shade800,
@@ -384,7 +384,7 @@ class _MetaPill extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: fg,
@@ -410,7 +410,7 @@ class _TagChip extends StatelessWidget {
       ),
       child: Text(
         '#$label',
-        style: GoogleFonts.lora(
+        style: GoogleFonts.literata(
           fontSize: 11,
           color: BrandColors.brownMid,
           fontWeight: FontWeight.w500,
@@ -512,7 +512,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
               ),
               Text(
                 'New prayer',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.brown,
@@ -523,7 +523,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                 controller: _titleCtl,
                 maxLength: 80,
                 inputFormatters: [LengthLimitingTextInputFormatter(80)],
-                style: GoogleFonts.lora(fontSize: 16),
+                style: GoogleFonts.literata(fontSize: 16),
                 decoration: _decoration('Title', 'A short headline'),
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Title required' : null,
@@ -534,7 +534,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                 maxLength: 500,
                 maxLines: 5,
                 inputFormatters: [LengthLimitingTextInputFormatter(500)],
-                style: GoogleFonts.lora(fontSize: 15, height: 1.4),
+                style: GoogleFonts.literata(fontSize: 15, height: 1.4),
                 decoration: _decoration(
                     'Details', 'What are you bringing to the Lord?'),
                 validator: (v) =>
@@ -543,13 +543,13 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
               const SizedBox(height: 6),
               TextFormField(
                 controller: _scriptureCtl,
-                style: GoogleFonts.lora(fontSize: 15),
+                style: GoogleFonts.literata(fontSize: 15),
                 decoration: _decoration(
                     'Scripture (optional)', 'e.g. Philippians 4:6'),
               ),
               const SizedBox(height: 16),
               Text('Tags',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: BrandColors.brown)),
@@ -560,7 +560,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                 children: [
                   for (final tag in _suggestedTags)
                     FilterChip(
-                      label: Text('#$tag', style: GoogleFonts.lora()),
+                      label: Text('#$tag', style: GoogleFonts.literata()),
                       selected: _tags.contains(tag),
                       onSelected: (_) => _toggleSuggested(tag),
                       selectedColor:
@@ -574,7 +574,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                   for (final tag in _tags
                       .where((t) => !_suggestedTags.contains(t)))
                     InputChip(
-                      label: Text('#$tag', style: GoogleFonts.lora()),
+                      label: Text('#$tag', style: GoogleFonts.literata()),
                       onDeleted: () => setState(() => _tags.remove(tag)),
                       backgroundColor:
                           BrandColors.gold.withValues(alpha: 0.35),
@@ -587,7 +587,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                   Expanded(
                     child: TextField(
                       controller: _tagInputCtl,
-                      style: GoogleFonts.lora(fontSize: 14),
+                      style: GoogleFonts.literata(fontSize: 14),
                       decoration: _decoration('Custom tag', 'add your own')
                           .copyWith(counterText: ''),
                       onSubmitted: (_) => _addCustomTag(),
@@ -612,7 +612,7 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
                   ),
                   icon: const Icon(Icons.check),
                   label: Text('Save prayer',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                           fontSize: 15, fontWeight: FontWeight.w600)),
                   onPressed: _submit,
                 ),
@@ -627,8 +627,8 @@ class _AddPrayerSheetState extends State<_AddPrayerSheet> {
   InputDecoration _decoration(String label, String hint) => InputDecoration(
         labelText: label,
         hintText: hint,
-        labelStyle: GoogleFonts.lora(color: BrandColors.brown),
-        hintStyle: GoogleFonts.lora(
+        labelStyle: GoogleFonts.literata(color: BrandColors.brown),
+        hintStyle: GoogleFonts.literata(
             color: BrandColors.brown.withValues(alpha: 0.45)),
         filled: true,
         fillColor: BrandColors.parchment,
@@ -686,7 +686,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
       appBar: AppBar(
         title: Text(
           p?.isAnswered == true ? 'Answered prayer' : 'Prayer',
-          style: GoogleFonts.lora(fontWeight: FontWeight.w700),
+          style: GoogleFonts.literata(fontWeight: FontWeight.w700),
         ),
         actions: p == null
             ? const []
@@ -712,7 +712,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                 children: [
                   Text(
                     p.title,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                       color: BrandColors.brown,
@@ -757,7 +757,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                       ),
                       child: Text(
                         p.body,
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 16,
                           height: 1.55,
                           color: Colors.brown.shade900,
@@ -777,7 +777,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                     const SizedBox(height: 22),
                     Text(
                       'Reflection',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.brown,
@@ -798,7 +798,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                         (p.answerNote != null && p.answerNote!.isNotEmpty)
                             ? p.answerNote!
                             : 'No reflection added.',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 15,
                           height: 1.5,
                           fontStyle: (p.answerNote == null ||
@@ -830,7 +830,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                         ),
                         icon: const Icon(Icons.refresh),
                         label: Text('Reopen prayer',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600)),
                         onPressed: () => _reopen(p),
                       )
@@ -843,7 +843,7 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
                         ),
                         icon: const Icon(Icons.check_circle),
                         label: Text('Mark answered',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                                 fontWeight: FontWeight.w600)),
                         onPressed: () => _markAnswered(p),
                       ),
@@ -874,9 +874,9 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Delete prayer?',
-            style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
         content: Text('This cannot be undone.',
-            style: GoogleFonts.lora()),
+            style: GoogleFonts.literata()),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -903,21 +903,21 @@ class _PrayerDetailScreenState extends ConsumerState<_PrayerDetailScreen> {
         return AlertDialog(
           backgroundColor: BrandColors.warmWhite,
           title: Text('Mark as answered',
-              style: GoogleFonts.lora(fontWeight: FontWeight.w700)),
+              style: GoogleFonts.literata(fontWeight: FontWeight.w700)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Add a reflection (optional) — how did the Lord answer?',
-                style: GoogleFonts.lora(fontSize: 14),
+                style: GoogleFonts.literata(fontSize: 14),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: ctl,
                 maxLines: 4,
                 maxLength: 500,
-                style: GoogleFonts.lora(fontSize: 15, height: 1.4),
+                style: GoogleFonts.literata(fontSize: 15, height: 1.4),
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
                   hintText: 'A short note of thanks...',
@@ -1043,7 +1043,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
               ),
               Text(
                 'Edit prayer',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: BrandColors.brown,
@@ -1054,7 +1054,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
                 controller: _titleCtl,
                 maxLength: 80,
                 inputFormatters: [LengthLimitingTextInputFormatter(80)],
-                style: GoogleFonts.lora(fontSize: 16),
+                style: GoogleFonts.literata(fontSize: 16),
                 decoration: _decoration('Title', 'A short headline'),
                 validator: (v) => (v == null || v.trim().isEmpty)
                     ? 'Title required'
@@ -1066,7 +1066,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
                 maxLength: 500,
                 maxLines: 5,
                 inputFormatters: [LengthLimitingTextInputFormatter(500)],
-                style: GoogleFonts.lora(fontSize: 15, height: 1.4),
+                style: GoogleFonts.literata(fontSize: 15, height: 1.4),
                 decoration: _decoration('Details',
                     'What are you bringing to the Lord?'),
                 validator: (v) => (v == null || v.trim().isEmpty)
@@ -1076,13 +1076,13 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
               const SizedBox(height: 6),
               TextFormField(
                 controller: _scriptureCtl,
-                style: GoogleFonts.lora(fontSize: 15),
+                style: GoogleFonts.literata(fontSize: 15),
                 decoration: _decoration(
                     'Scripture (optional)', 'e.g. Philippians 4:6'),
               ),
               const SizedBox(height: 16),
               Text('Tags',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: BrandColors.brown)),
@@ -1092,7 +1092,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
                 runSpacing: 8,
                 children: _tags
                     .map((tag) => InputChip(
-                          label: Text('#$tag', style: GoogleFonts.lora()),
+                          label: Text('#$tag', style: GoogleFonts.literata()),
                           onDeleted: () =>
                               setState(() => _tags.remove(tag)),
                           backgroundColor:
@@ -1106,7 +1106,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
                   Expanded(
                     child: TextField(
                       controller: _tagInputCtl,
-                      style: GoogleFonts.lora(fontSize: 14),
+                      style: GoogleFonts.literata(fontSize: 14),
                       decoration: _decoration('Add tag', 'tag name')
                           .copyWith(counterText: ''),
                       onSubmitted: (_) => _addCustomTag(),
@@ -1131,7 +1131,7 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
                   ),
                   icon: const Icon(Icons.save),
                   label: Text('Save changes',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                           fontSize: 15, fontWeight: FontWeight.w600)),
                   onPressed: _submit,
                 ),
@@ -1146,8 +1146,8 @@ class _EditPrayerSheetState extends State<_EditPrayerSheet> {
   InputDecoration _decoration(String label, String hint) => InputDecoration(
         labelText: label,
         hintText: hint,
-        labelStyle: GoogleFonts.lora(color: BrandColors.brown),
-        hintStyle: GoogleFonts.lora(
+        labelStyle: GoogleFonts.literata(color: BrandColors.brown),
+        hintStyle: GoogleFonts.literata(
             color: BrandColors.brown.withValues(alpha: 0.45)),
         filled: true,
         fillColor: BrandColors.parchment,

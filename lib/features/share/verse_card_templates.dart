@@ -70,7 +70,7 @@ class VerseCardStyleSpec {
   }) {
     switch (font) {
       case VerseCardFont.lora:
-        return GoogleFonts.lora(
+        return GoogleFonts.literata(
           fontSize: fontSize,
           fontWeight: fontWeight,
           fontStyle: fontStyle,

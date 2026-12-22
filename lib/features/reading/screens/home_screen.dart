@@ -256,13 +256,11 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
                 borderRadius: BorderRadius.circular(20),
                 child: Column(
                   children: [
-                    // Header
+                    // Header — flat gold (Unvibe rule 8).
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [BrandColors.goldLight, BrandColors.gold],
-                        ),
+                      decoration: const BoxDecoration(
+                        color: BrandColors.gold,
                       ),
                       child: Row(
                         children: [
@@ -337,7 +335,7 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
                               ),
                               child: Text(
                                 msg.text,
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 13,
                                   height: 1.5,
                                   color: msg.isUser
@@ -368,10 +366,10 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
                               controller: _controller,
                               textInputAction: TextInputAction.send,
                               onSubmitted: (_) => _send(),
-                              style: GoogleFonts.lora(fontSize: 13),
+                              style: GoogleFonts.literata(fontSize: 13),
                               decoration: InputDecoration(
                                 hintText: 'Ask a question...',
-                                hintStyle: GoogleFonts.lora(fontSize: 13),
+                                hintStyle: GoogleFonts.literata(fontSize: 13),
                                 filled: true,
                                 fillColor: theme.colorScheme.surfaceContainerHighest,
                                 border: OutlineInputBorder(
@@ -408,15 +406,11 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
               height: 52,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [BrandColors.goldLight, BrandColors.gold],
-                ),
+                color: BrandColors.gold,
                 boxShadow: [
                   BoxShadow(
-                    color: BrandColors.gold.withValues(alpha: 0.4),
-                    blurRadius: 12,
+                    color: Colors.black.withValues(alpha: 0.18),
+                    blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
                 ],
@@ -437,7 +431,7 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
     return Padding(
       padding: const EdgeInsets.only(right: 6),
       child: ActionChip(
-        label: Text(text, style: GoogleFonts.lora(fontSize: 11, color: theme.colorScheme.primary)),
+        label: Text(text, style: GoogleFonts.literata(fontSize: 11, color: theme.colorScheme.primary)),
         backgroundColor: theme.colorScheme.primaryContainer.withValues(alpha: 0.4),
         side: BorderSide(color: theme.colorScheme.primary.withValues(alpha: 0.2)),
         visualDensity: VisualDensity.compact,
@@ -734,7 +728,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
           children: [
             Text(
               'How are you feeling?',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: theme.colorScheme.onSurfaceVariant,
@@ -782,7 +776,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                         const SizedBox(width: 6),
                         Text(
                           m.$3,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: selected
@@ -950,7 +944,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       Expanded(
                         child: Text(
                           '${verseRef.id} ($versionName)',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: theme.colorScheme.primary,
@@ -969,7 +963,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                   // Verse text
                   Text(
                     text,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 15,
                       height: 1.6,
                       color: theme.colorScheme.onSurface,
@@ -983,7 +977,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     children: [
                       TextButton.icon(
                         icon: Icon(Icons.copy, size: 18, color: theme.colorScheme.primary),
-                        label: Text('Copy', style: GoogleFonts.lora(fontSize: 13)),
+                        label: Text('Copy', style: GoogleFonts.literata(fontSize: 13)),
                         onPressed: () {
                           final copyText = '${verseRef.id} ($versionName)\n$text\n\n— Rhema Study Bible\nhttps://rhemabibles.com';
                           Clipboard.setData(ClipboardData(text: copyText));
@@ -995,7 +989,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       ),
                       TextButton.icon(
                         icon: Icon(Icons.share, size: 18, color: theme.colorScheme.primary),
-                        label: Text('Share', style: GoogleFonts.lora(fontSize: 13)),
+                        label: Text('Share', style: GoogleFonts.literata(fontSize: 13)),
                         onPressed: () {
                           Navigator.pop(ctx);
                           // Wires the dead stub (prior TODO) to the same
@@ -1012,7 +1006,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       ),
                       TextButton.icon(
                         icon: Icon(Icons.auto_awesome, size: 18, color: theme.colorScheme.secondary),
-                        label: Text('Similar', style: GoogleFonts.lora(fontSize: 13)),
+                        label: Text('Similar', style: GoogleFonts.literata(fontSize: 13)),
                         onPressed: () {
                           Navigator.pop(ctx);
                           _clearSearch();
@@ -1043,7 +1037,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       icon: const Icon(Icons.menu_book, size: 18),
                       label: Text(
                         'Read full chapter',
-                        style: GoogleFonts.lora(fontSize: 15, fontWeight: FontWeight.w600),
+                        style: GoogleFonts.literata(fontSize: 15, fontWeight: FontWeight.w600),
                       ),
                       onPressed: () {
                         Navigator.pop(ctx);
@@ -1102,7 +1096,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
               children: [
                 const SizedBox(height: 20),
                 Text('Switch Translation',
-                    style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+                    style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
                 Expanded(
                   child: ListView(
@@ -1116,7 +1110,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                               Icon(Icons.language, size: 16, color: theme.colorScheme.primary),
                               const SizedBox(width: 6),
                               Text(lang,
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
                                     color: theme.colorScheme.primary,
@@ -1138,7 +1132,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                 children: [
                                   Text(
                                     t.name,
-                                    style: GoogleFonts.lora(fontWeight: FontWeight.w600),
+                                    style: GoogleFonts.literata(fontWeight: FontWeight.w600),
                                   ),
                                   if (t.isLocal) ...[
                                     const SizedBox(width: 6),
@@ -1149,7 +1143,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child: Text('offline',
-                                          style: GoogleFonts.lora(
+                                          style: GoogleFonts.literata(
                                               fontSize: 9,
                                               fontWeight: FontWeight.w600,
                                               color: theme.colorScheme.primary)),
@@ -1164,7 +1158,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                 ],
                               ),
                               subtitle: Text(t.description,
-                                  style: GoogleFonts.lora(fontSize: 12)),
+                                  style: GoogleFonts.literata(fontSize: 12)),
                               onTap: t.available
                                   ? () {
                                       ref
@@ -1234,18 +1228,13 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFF4A2C1F), // brownDeep, warm start
-                    Color(0xFF7B4A2E), // cognac
-                    Color(0xFFB07344), // honey
-                  ],
-                  stops: [0.0, 0.55, 1.0],
-                ),
+                // Flattened Dec 2026 (Unvibe rule 8). Was a cognac→honey
+                // three-stop gradient; now a flat brown-deep surface with
+                // a thin gold hairline. White text still clears WCAG AA
+                // (11.16:1 against #4A2C1F).
+                color: const Color(0xFF4A2C1F),
                 border: Border.all(
-                  color: BrandColors.gold.withValues(alpha: 0.15),
+                  color: BrandColors.gold.withValues(alpha: 0.2),
                   width: 1,
                 ),
                 boxShadow: [
@@ -1303,7 +1292,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                   children: [
                                     Text(
                                       'Continue Reading',
-                                      style: GoogleFonts.lora(
+                                      style: GoogleFonts.literata(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                         color: Colors.white
@@ -1313,7 +1302,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                     const SizedBox(height: 2),
                                     Text(
                                       '${loc.book} ${loc.chapter}',
-                                      style: GoogleFonts.lora(
+                                      style: GoogleFonts.literata(
                                         fontSize: 18,
                                         fontWeight: FontWeight.w700,
                                         color: Colors.white,
@@ -1335,7 +1324,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                   ),
                                   child: Text(
                                     currentTranslation.name,
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.white
@@ -1390,7 +1379,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                               _voiceText.isEmpty
                                   ? 'Listening\u2026 speak a verse or topic'
                                   : '"$_voiceText"',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 13,
                                 fontStyle: _voiceText.isEmpty ? FontStyle.italic : FontStyle.normal,
                                 color: theme.colorScheme.onSurface,
@@ -1419,7 +1408,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     onSubmitted: (_) => _runSearch(),
                     decoration: InputDecoration(
                       hintText: 'Search or speak a verse, chapter, or topic\u2026',
-                      hintStyle: GoogleFonts.lora(fontSize: 14),
+                      hintStyle: GoogleFonts.literata(fontSize: 14),
                       prefixIcon: Icon(Icons.search, color: theme.colorScheme.onSurfaceVariant),
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -1472,7 +1461,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                               const SizedBox(width: 6),
                               Text(
                                 'Key verses on this topic:',
-                                style: GoogleFonts.lora(
+                                style: GoogleFonts.literata(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: BrandColors.gold,
@@ -1486,7 +1475,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                             runSpacing: 4,
                             children: _topicSuggestions.take(8).map((ref) {
                               return ActionChip(
-                                label: Text(ref, style: GoogleFonts.lora(fontSize: 11, fontWeight: FontWeight.w600)),
+                                label: Text(ref, style: GoogleFonts.literata(fontSize: 11, fontWeight: FontWeight.w600)),
                                 avatar: const Icon(Icons.menu_book, size: 14),
                                 backgroundColor: BrandColors.gold.withOpacity(0.12),
                                 side: BorderSide(color: BrandColors.gold.withOpacity(0.3)),
@@ -1530,7 +1519,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                   leading: Icon(Icons.format_quote, size: 18, color: theme.colorScheme.primary),
                                   title: Text(
                                     r.ref.id,
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
                                       color: theme.colorScheme.primary,
@@ -1540,7 +1529,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                     r.text,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.lora(fontSize: 12, height: 1.4),
+                                    style: GoogleFonts.literata(fontSize: 12, height: 1.4),
                                   ),
                                   trailing: Icon(Icons.chevron_right, size: 16,
                                       color: theme.colorScheme.outline),
@@ -1559,7 +1548,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       padding: const EdgeInsets.all(16),
                       child: Text(
                         'No verses found for "${_searchCtrl.text}"',
-                        style: GoogleFonts.lora(fontSize: 13, color: Colors.grey),
+                        style: GoogleFonts.literata(fontSize: 13, color: Colors.grey),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -1600,20 +1589,16 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      BrandColors.gold.withValues(alpha: 0.12),
-                      BrandColors.gold.withValues(alpha: 0.05),
-                    ],
-                  ),
+                  // Flattened: gold 2-stop → flat gold wash. The VotD
+                  // card is secondary to the brown Continue Reading
+                  // hero above, so the surface stays quiet.
+                  color: BrandColors.gold.withValues(alpha: 0.08),
                   border: Border.all(
                     color: BrandColors.gold.withValues(alpha: 0.25),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: BrandColors.gold.withValues(alpha: 0.08),
+                      color: Colors.black.withValues(alpha: 0.04),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -1622,42 +1607,31 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header row — badge + find similar
+                    // Header row — eyebrow chip removed (Unvibe rule 2).
+                    // The topic word was doing two jobs: label + decoration.
+                    // Now "Verse of the Day" is the only header; the topic
+                    // sits quietly as a small-caps attribution next to the
+                    // reference below. One visual anchor per card.
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                          decoration: BoxDecoration(
-                            color: BrandColors.gold.withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: BrandColors.gold.withValues(alpha: 0.3),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.wb_sunny_outlined, size: 20, color: BrandColors.gold),
-                              const SizedBox(width: 8),
-                              Text(
-                                _currentVotD.$3.toUpperCase(),
-                                style: GoogleFonts.lora(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w900,
-                                  color: BrandColors.gold,
-                                  letterSpacing: 2.0,
-                                ),
-                              ),
-                            ],
+                        Text(
+                          'Verse of the Day',
+                          style: GoogleFonts.cormorantGaramond(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: BrandColors.brown,
+                            letterSpacing: 0.4,
                           ),
                         ),
                         const Spacer(),
                         Text(
-                          'Verse of the Day',
-                          style: GoogleFonts.lora(
+                          _currentVotD.$3.toLowerCase(),
+                          style: GoogleFonts.cormorantGaramond(
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             color: BrandColors.brownMid,
+                            letterSpacing: 0.3,
+                            fontFeatures: const [FontFeature.enable('smcp')],
                           ),
                         ),
                       ],
@@ -1666,7 +1640,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     // Verse text — full display, no truncation
                     Text(
                       '\u201C${_currentVotD.$2}\u201D',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 16,
                         height: 1.6,
                         fontStyle: FontStyle.italic,
@@ -1691,7 +1665,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       children: [
                         Text(
                           '— ${_currentVotD.$1}',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: BrandColors.gold,
@@ -1729,7 +1703,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                 const SizedBox(width: 6),
                                 Text(
                                   'Find similar',
-                                  style: GoogleFonts.lora(
+                                  style: GoogleFonts.literata(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: BrandColors.gold,
@@ -1829,7 +1803,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                 const SizedBox(width: 10),
                 Text(
                   'Recent bookmarks',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurface,
@@ -1849,7 +1823,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       Expanded(
                         child: Text(
                           'Tap any verse while reading to save it here.',
-                          style: GoogleFonts.lora(fontSize: 14),
+                          style: GoogleFonts.literata(fontSize: 14),
                         ),
                       ),
                     ],
@@ -1862,7 +1836,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       margin: const EdgeInsets.only(bottom: 8),
                       child: ListTile(
                         leading: Icon(Icons.bookmark, color: theme.colorScheme.primary),
-                        title: Text(id, style: GoogleFonts.lora(fontWeight: FontWeight.w600)),
+                        title: Text(id, style: GoogleFonts.literata(fontWeight: FontWeight.w600)),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => ref.read(tabIndexProvider.notifier).set(3),
                       ),
@@ -1928,7 +1902,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       'Create a free account to save your reading progress, '
                       'bookmarks, and notes across devices.',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         color: BrandColors.brownMid,
                         height: 1.5,
@@ -1954,7 +1928,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                           ),
                         ),
                         child: Text('Create Free Account',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                                 fontSize: 16, fontWeight: FontWeight.w700)),
                       ),
                     ),
@@ -1962,7 +1936,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     TextButton(
                       onPressed: () => Navigator.pop(ctx),
                       child: Text('Not now',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                               fontSize: 14, color: BrandColors.brownMid)),
                     ),
                   ],
@@ -2023,7 +1997,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                           ? 'Keep it going! Read today to maintain your streak.'
                           : 'Start reading today to begin your streak!',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -2051,7 +2025,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     TextButton(
                       onPressed: () => Navigator.pop(ctx),
                       child: Text('Close',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                               fontSize: 14, color: BrandColors.brownMid)),
                     ),
                   ],
@@ -2092,16 +2066,11 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
       padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            BrandColors.gold.withValues(alpha: 0.32),
-            const Color(0xFFFFDFB5).withValues(alpha: 0.55),
-            theme.colorScheme.surface,
-          ],
-          stops: const [0.0, 0.55, 1.0],
-        ),
+        // Flattened Dec 2026 (Unvibe rule 8). Was a 3-stop gold→cream→
+        // surface sweep; now a flat gold wash + hairline. The welcome
+        // title stays Cormorant brown — contrast against the flat
+        // surface is strong without the gradient doing work.
+        color: BrandColors.gold.withValues(alpha: 0.18),
         border: Border.all(
           color: BrandColors.gold.withValues(alpha: 0.30),
         ),
@@ -2115,7 +2084,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                   children: [
                     Text(
                       '${_greeting()} ✦',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.3,
@@ -2164,7 +2133,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     const SizedBox(width: 4),
                     Text(
                       '${streak.currentStreak}',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -2290,7 +2259,7 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
             decoration: BoxDecoration(color: Colors.grey[400], borderRadius: BorderRadius.circular(2)),
           ),
           Text('Choose a Book',
-              style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700)),
+              style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -2334,7 +2303,7 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
     if (books.isEmpty) {
       return Center(
         child: Text('No books match "${_searchCtrl.text}"',
-            style: GoogleFonts.lora(color: Colors.grey)),
+            style: GoogleFonts.literata(color: Colors.grey)),
       );
     }
     return ListView.separated(
@@ -2346,12 +2315,12 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
         final b = books[i];
         final theme = Theme.of(context);
         return ListTile(
-          title: Text(b.name, style: GoogleFonts.lora(fontWeight: FontWeight.w500)),
+          title: Text(b.name, style: GoogleFonts.literata(fontWeight: FontWeight.w500)),
           subtitle: Text(
             kBookDescriptions[b.name] ?? '',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.lora(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+            style: GoogleFonts.literata(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
           ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => setState(() => _selectedBook = b.name),
@@ -2382,14 +2351,14 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
               ),
               Expanded(
                 child: Text(_selectedBook!,
-                    style: GoogleFonts.lora(fontSize: 20, fontWeight: FontWeight.w700),
+                    style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700),
                     textAlign: TextAlign.center),
               ),
               const SizedBox(width: 48),
             ],
           ),
           const SizedBox(height: 4),
-          Text('Choose a chapter', style: GoogleFonts.lora(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text('Choose a chapter', style: GoogleFonts.literata(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 12),
           Expanded(
             child: GridView.builder(
@@ -2415,7 +2384,7 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
                     },
                     child: Center(
                       child: Text('$ch',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                               fontSize: 16, fontWeight: FontWeight.w600,
                               color: theme.colorScheme.onSurface)),
                     ),
@@ -2534,7 +2503,7 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
                 ),
                 const SizedBox(width: 8),
                 Text('Quick actions',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -2561,7 +2530,7 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
                     const SizedBox(width: 4),
                     Text(
                       _expanded ? 'Large' : 'Compact',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 11,
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -2649,62 +2618,50 @@ class _QuickTileLarge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Mirrors the sharpened _QuickTile — saturated color block,
-    // white icon + label, generous shadow. Expanded 3-column grid.
+    // Unvibed Dec 2026: rainbow gradient tiles replaced with a quiet
+    // monochrome surface (Unvibe rules 7, 8, 11 — cool palette, no
+    // gradients, restrained primary colour). Gold is kept for the icon
+    // mark only; everything else is brown-on-parchment. All 9 tiles
+    // now read as one family. The `color` field is intentionally
+    // ignored here — it was the per-tile rainbow accent, and the
+    // whole point of the redesign is that tiles no longer wear
+    // different colours.
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final surface = isDark ? const Color(0xFF3E2A1F) : const Color(0xFFFFF8E7);
+    final hairline = BrandColors.gold.withValues(alpha: isDark ? 0.35 : 0.22);
+    final inkPrimary = isDark ? const Color(0xFFE8D9C4) : BrandColors.brownDeep;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(color, Colors.white, 0.08)!,
-            Color.lerp(color, Colors.black, 0.14)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.38),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-            spreadRadius: -2,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        color: surface,
+        border: Border.all(color: hairline, width: 1),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
-          splashColor: Colors.white.withValues(alpha: 0.2),
-          highlightColor: Colors.white.withValues(alpha: 0.1),
+          splashColor: BrandColors.gold.withValues(alpha: 0.18),
+          highlightColor: BrandColors.gold.withValues(alpha: 0.08),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.22),
-                  ),
-                  child: Icon(icon, color: Colors.white, size: 28),
-                ),
+                Icon(icon, color: BrandColors.goldDeep, size: 28),
                 const SizedBox(height: 8),
                 Flexible(
                   child: Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.lora(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      letterSpacing: 0.2,
+                    style: GoogleFonts.literata(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: inkPrimary,
+                      letterSpacing: 0.1,
                     ),
                   ),
                 ),
@@ -2732,62 +2689,44 @@ class _QuickTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Sharpened 2026-10-10 per user feedback ("colors sharper"): swapped
-    // alpha-washed pastel background for a saturated solid-color
-    // gradient tile with white icon/label. Reads as a proper chip at
-    // a glance instead of a watercolor placeholder. White contrast on
-    // every tile color is at least ~4.5:1 — WCAG AA for large text.
+    // Unvibed Dec 2026. See _QuickTileLarge for rationale: rainbow
+    // gradient + colored-glow shadow → monochrome parchment surface
+    // with brown ink and a gold-ink icon. The `color` field is kept
+    // in the constructor so the tile list above stays source-compatible,
+    // but it is intentionally not read here — the point is that all
+    // nine tiles now look like one family.
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final surface = isDark ? const Color(0xFF3E2A1F) : const Color(0xFFFFF8E7);
+    final hairline = BrandColors.gold.withValues(alpha: isDark ? 0.35 : 0.22);
+    final inkPrimary = isDark ? const Color(0xFFE8D9C4) : BrandColors.brownDeep;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(color, Colors.white, 0.08)!,
-            Color.lerp(color, Colors.black, 0.12)!,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.35),
-            blurRadius: 12,
-            offset: const Offset(0, 5),
-            spreadRadius: -2,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(12),
+        color: surface,
+        border: Border.all(color: hairline, width: 1),
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           onTap: onTap,
-          splashColor: Colors.white.withValues(alpha: 0.2),
-          highlightColor: Colors.white.withValues(alpha: 0.1),
+          splashColor: BrandColors.gold.withValues(alpha: 0.18),
+          highlightColor: BrandColors.gold.withValues(alpha: 0.08),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Translucent white halo behind the icon for depth.
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.22),
-                  ),
-                  child: Icon(icon, color: Colors.white, size: 24),
-                ),
+                Icon(icon, color: BrandColors.goldDeep, size: 22),
                 const SizedBox(height: 8),
                 Text(
                   label,
-                  style: GoogleFonts.lora(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    letterSpacing: 0.2,
+                  style: GoogleFonts.literata(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: inkPrimary,
+                    letterSpacing: 0.1,
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 1,
@@ -2875,7 +2814,7 @@ class _JumpToPassageFieldState extends State<_JumpToPassageField> {
               focusNode: _focus,
               textInputAction: TextInputAction.go,
               onSubmitted: (_) => _submit(),
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 fontSize: 14,
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
@@ -2887,7 +2826,7 @@ class _JumpToPassageFieldState extends State<_JumpToPassageField> {
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 12),
                 hintText: 'Jump to John 3:16, Psalm 23…',
-                hintStyle: GoogleFonts.lora(
+                hintStyle: GoogleFonts.literata(
                   fontSize: 14,
                   color: Colors.white.withValues(alpha: 0.55),
                   fontWeight: FontWeight.w500,
@@ -2942,7 +2881,7 @@ class _StreakStat extends StatelessWidget {
         ),
         Text(
           label,
-          style: GoogleFonts.lora(
+          style: GoogleFonts.literata(
             fontSize: 12,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),

@@ -154,14 +154,14 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                   isCurrent ? BrandColors.gold : BrandColors.brownMid,
             ),
             title: Text(t.name,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontWeight:
                         isCurrent ? FontWeight.w700 : FontWeight.w500)),
             subtitle: Text(
               t.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.lora(fontSize: 12),
+              style: GoogleFonts.literata(fontSize: 12),
             ),
             trailing: t.isLocal
                 ? Container(
@@ -172,7 +172,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text('Offline',
-                        style: GoogleFonts.lora(
+                        style: GoogleFonts.literata(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           color: BrandColors.brownDeep,
@@ -203,7 +203,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: Text(
                   'Re-runs the similar-verses search in the chosen translation. Useful for KJV ↔ Yoruba ↔ BSB study.',
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 12,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -213,7 +213,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
                   child: Text('Offline',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.brownMid,
@@ -225,7 +225,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
                   child: Text('Online',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: BrandColors.brownMid,
@@ -345,7 +345,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                             const SizedBox(width: 8),
                             Text(
                               widget.sourceRef.id,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: theme.colorScheme.primary,
@@ -373,7 +373,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                         const SizedBox(height: 8),
                         Text(
                           widget.sourceText,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 14,
                             height: 1.5,
                             color: theme.colorScheme.onSurface,
@@ -391,7 +391,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                             const SizedBox(width: 4),
                             Text(
                               'Back to source verse',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 fontStyle: FontStyle.italic,
@@ -421,7 +421,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                     _loading
                         ? 'Finding similar verses...'
                         : '${_results?.length ?? 0} similar verses found',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurfaceVariant,
@@ -443,7 +443,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                         const SizedBox(width: 4),
                         Text(
                           'AI-powered',
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: BrandColors.gold,
@@ -472,7 +472,7 @@ class _SimilarVersesScreenState extends ConsumerState<SimilarVersesScreen> {
                                   color: theme.colorScheme.onSurfaceVariant),
                               const SizedBox(height: 12),
                               Text('No similar verses found',
-                                  style: GoogleFonts.lora(fontSize: 16)),
+                                  style: GoogleFonts.literata(fontSize: 16)),
                             ],
                           ),
                         ),
@@ -563,7 +563,7 @@ class _SimilarVerseCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Text(
                     verseRef.id,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: theme.colorScheme.primary,
@@ -595,7 +595,7 @@ class _SimilarVerseCard extends StatelessWidget {
                 text,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 13,
                   height: 1.5,
                   color: theme.colorScheme.onSurface,
@@ -618,7 +618,7 @@ class _SimilarVerseCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           reason!,
-                          style: GoogleFonts.lora(
+                          style: GoogleFonts.literata(
                             fontSize: 12,
                             height: 1.4,
                             fontStyle: FontStyle.italic,
@@ -710,7 +710,7 @@ class _SimilarVerseActionSheet extends ConsumerWidget {
               Expanded(
                 child: Text(
                   verseRef.id,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.primary,
@@ -728,7 +728,7 @@ class _SimilarVerseActionSheet extends ConsumerWidget {
           // Verse text
           SelectableText(
             text,
-            style: GoogleFonts.lora(
+            style: GoogleFonts.literata(
               fontSize: 15,
               height: 1.6,
               color: theme.colorScheme.onSurface,

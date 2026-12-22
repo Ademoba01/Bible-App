@@ -65,7 +65,7 @@ class StrongsOccurrencesScreen extends ConsumerWidget {
             if (transliteration.isNotEmpty)
               Text(
                 '$transliteration  ·  ${occurrences.length} ${occurrences.length == 1 ? 'verse' : 'verses'} in ${isHebrew ? 'OT' : 'NT'}',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 12,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -81,7 +81,7 @@ class StrongsOccurrencesScreen extends ConsumerWidget {
                 child: Text(
                   'No tagged occurrences found.\n(Strong’s data is still loading or this id is missing.)',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.lora(
+                  style: GoogleFonts.literata(
                     fontSize: 15,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -120,7 +120,7 @@ class StrongsOccurrencesScreen extends ConsumerWidget {
                             ),
                             child: Text(
                               '${verses.length}',
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: BrandColors.brownDeep,
@@ -315,7 +315,7 @@ class _OccurrenceRow extends StatelessWidget {
               width: 70,
               child: Text(
                 '${verse.chapter}:${verse.verse}',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: theme.colorScheme.primary,
@@ -325,7 +325,7 @@ class _OccurrenceRow extends StatelessWidget {
             Expanded(
               child: Text(
                 '“${verse.word}”',
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                   fontSize: 15,
                   fontStyle: FontStyle.italic,
                   color: theme.colorScheme.onSurface,

@@ -189,7 +189,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                   const SizedBox(height: 4),
                   Text(
                     'Your personal Bible companion',
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 14,
                       color: BrandColors.brownMid,
                     ),
@@ -226,10 +226,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                                 indicatorSize: TabBarIndicatorSize.tab,
                                 labelColor: const Color(0xFF3E2723),
                                 unselectedLabelColor: BrandColors.brownMid,
-                                labelStyle: GoogleFonts.lora(
+                                labelStyle: GoogleFonts.literata(
                                     fontWeight: FontWeight.w700, fontSize: 15),
                                 unselectedLabelStyle:
-                                    GoogleFonts.lora(fontSize: 15),
+                                    GoogleFonts.literata(fontSize: 15),
                                 dividerColor: Colors.transparent,
                                 tabs: const [
                                   Tab(text: 'Sign In'),
@@ -262,7 +262,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                     onPressed: () => Navigator.pop(context),
                     child: Text(
                       'Continue without account',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         fontSize: 14,
                         color: BrandColors.brownMid,
                         decoration: TextDecoration.underline,
@@ -302,7 +302,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
           child: TextButton(
             onPressed: _loading ? null : _handleForgotPassword,
             child: Text('Forgot Password?',
-                style: GoogleFonts.lora(fontSize: 12, color: BrandColors.gold)),
+                style: GoogleFonts.literata(fontSize: 12, color: BrandColors.gold)),
           ),
         ),
         const SizedBox(height: 8),
@@ -360,10 +360,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscure,
-      style: GoogleFonts.lora(fontSize: 14),
+      style: GoogleFonts.literata(fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: GoogleFonts.lora(fontSize: 14, color: BrandColors.brownMid),
+        labelStyle: GoogleFonts.literata(fontSize: 14, color: BrandColors.brownMid),
         prefixIcon: Icon(icon, size: 20, color: BrandColors.brownMid),
         suffixIcon: toggleObscure != null
             ? IconButton(
@@ -414,7 +414,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             : Text(text,
-                style: GoogleFonts.lora(
+                style: GoogleFonts.literata(
                     fontSize: 16, fontWeight: FontWeight.w700)),
       ),
     );

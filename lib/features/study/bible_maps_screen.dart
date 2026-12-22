@@ -570,7 +570,7 @@ class _BibleMapsScreenState extends ConsumerState<BibleMapsScreen>
             const SizedBox(width: 4),
             Text(
               label,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 color: isSelected ? Colors.white : Colors.white60,
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
@@ -670,7 +670,7 @@ class _BibleMapsScreenState extends ConsumerState<BibleMapsScreen>
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 color: Colors.white,
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -858,7 +858,7 @@ class _BibleMapsScreenState extends ConsumerState<BibleMapsScreen>
             ),
             child: Text(
               '${_visiblePlaces.length} places',
-              style: GoogleFonts.lora(
+              style: GoogleFonts.literata(
                 color: _goldAccent,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -969,7 +969,7 @@ class _BibleMapsScreenState extends ConsumerState<BibleMapsScreen>
                       _isPlaying || _playbackProgress > 0
                           ? currentStopName
                           : 'Play journey',
-                      style: GoogleFonts.lora(
+                      style: GoogleFonts.literata(
                         color: Colors.white,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -1088,7 +1088,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               place.modernName,
-                              style: GoogleFonts.lora(
+                              style: GoogleFonts.literata(
                                 fontSize: 14,
                                 color: Colors.grey.shade600,
                                 fontStyle: FontStyle.italic,
@@ -1122,7 +1122,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                           ),
                           child: Text(
                             '${era.emoji} ${era.label}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: Color(era.color),
@@ -1137,7 +1137,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                   // Description
                   Text(
                     place.description,
-                    style: GoogleFonts.lora(
+                    style: GoogleFonts.literata(
                       fontSize: 15,
                       height: 1.5,
                       color: _darkBrown.withValues(alpha: 0.85),
@@ -1165,7 +1165,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                           ),
                           child: Text(
                             '${j.emoji} ${j.name}',
-                            style: GoogleFonts.lora(
+                            style: GoogleFonts.literata(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: Color(j.color),
@@ -1217,7 +1217,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     verse,
-                                    style: GoogleFonts.lora(
+                                    style: GoogleFonts.literata(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: _warmBrown,
