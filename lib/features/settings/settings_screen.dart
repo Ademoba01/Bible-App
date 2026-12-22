@@ -550,7 +550,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   backgroundColor: BrandColors.gold,
                   child: Text(
                     (auth.profile?.displayName ?? auth.user?.displayName ?? '?')[0].toUpperCase(),
-                    style: GoogleFonts.playfairDisplay(
+                    style: GoogleFonts.cormorantGaramond(
                       fontWeight: FontWeight.w900,
                       color: const Color(0xFF3E2723),
                     ),

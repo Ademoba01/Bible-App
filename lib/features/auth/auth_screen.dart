@@ -169,7 +169,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                       children: [
                         Icon(Icons.auto_stories, color: BrandColors.goldLight, size: 28),
                         Text('R',
-                            style: GoogleFonts.playfairDisplay(
+                            style: GoogleFonts.cormorantGaramond(
                               fontSize: 18,
                               fontWeight: FontWeight.w900,
                               color: BrandColors.gold,
@@ -180,7 +180,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                   const SizedBox(height: 16),
                   Text(
                     'Rhema Study Bible',
-                    style: GoogleFonts.playfairDisplay(
+                    style: GoogleFonts.cormorantGaramond(
                       fontSize: 28,
                       fontWeight: FontWeight.w900,
                       color: BrandColors.gold,

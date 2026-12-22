@@ -129,7 +129,7 @@ ThemeData buildAdultTheme({required Brightness brightness}) {
       elevation: 0,
       // Centered by default — was per-screen, now baked into the theme.
       centerTitle: true,
-      titleTextStyle: GoogleFonts.playfairDisplay(
+      titleTextStyle: GoogleFonts.cormorantGaramond(
         fontSize: 20,
         fontWeight: FontWeight.w800,
         color: Colors.white,

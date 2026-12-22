@@ -268,7 +268,7 @@ class _InlineChatOverlayState extends ConsumerState<_InlineChatOverlay>
                           const SizedBox(width: 10),
                           Text(
                             'Rhema Assistant',
-                            style: GoogleFonts.playfairDisplay(
+                            style: GoogleFonts.cormorantGaramond(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: const Color(0xFF3E2723),
@@ -969,7 +969,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   // Action buttons
                   Wrap(
                     spacing: 4,
@@ -1094,7 +1094,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
             borderRadius: BorderRadius.circular(24),
             child: Column(
               children: [
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 Text('Switch Translation',
                     style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
@@ -1188,6 +1188,25 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
     final settings = ref.watch(settingsProvider);
     final theme = Theme.of(context);
     final currentTranslation = translationById(settings.translation);
+    // First-verse preview for Continue Reading (per 6-agent review:
+    // the band showed only the chapter number, which made it feel
+    // like a label rather than an invitation to resume). Async; the
+    // band falls back silently to the chapter label when loading.
+    final chaptersAsync = ref.watch(currentBookChaptersProvider);
+    final previewText = chaptersAsync.maybeWhen(
+      data: (chapters) {
+        for (final c in chapters) {
+          if (c.number == loc.chapter) {
+            if (c.verses.isEmpty) return null;
+            final words = c.verses.first.text.split(RegExp(r'\s+'));
+            final cut = words.take(22).join(' ');
+            return words.length > 22 ? '$cut…' : cut;
+          }
+        }
+        return null;
+      },
+      orElse: () => null,
+    );
 
     // Cache screen dimensions once per build
     final screenWidth = MediaQuery.of(context).size.width;
@@ -1216,7 +1235,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
             // and Continue Reading are a sibling cluster so the gap
             // tightens, and the rhythm varies through the page instead
             // of marching at a uniform 16-20px.
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
 
             // ── Continue reading CTA — separated from greeting ──
             // User feedback (2026-10-09): the old near-black→brown
@@ -1308,6 +1327,20 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                                         color: Colors.white,
                                       ),
                                     ),
+                                    if (previewText != null) ...[
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        previewText,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: GoogleFonts.literata(
+                                          fontSize: 13,
+                                          height: 1.4,
+                                          fontStyle: FontStyle.italic,
+                                          color: Colors.white.withValues(alpha: 0.78),
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -1346,14 +1379,14 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                       // "John 3:16" / "Psalm 23" / "Hebrews 9", jumps
                       // straight there with highlight. Anything else
                       // falls through to the Home search bar below.
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       _JumpToPassageField(parentRef: ref),
                     ],
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
 
             // ── Inline search bar + results bubble ──
             Material(
@@ -1469,7 +1502,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                           Wrap(
                             spacing: 6,
                             runSpacing: 4,
@@ -1490,7 +1523,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                               );
                             }).toList(),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 8),
                         ],
                       ),
                     ),
@@ -1555,7 +1588,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
 
             // ── Mood chips — feeds the adaptive Verse of the Day ──
             _buildMoodRow(theme),
@@ -1715,7 +1748,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     // ── Inline action row ──
                     // E2 review: previously bookmark / share / streak-
                     // recording on the VotD required tab-switch + verse
@@ -1788,7 +1821,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
               ref: ref,
               onBookPicker: () => _showBookPicker(context, ref),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
 
             Row(
               children: [
@@ -1891,7 +1924,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     const SizedBox(height: 12),
                     Text(
                       'Save Your Progress',
-                      style: GoogleFonts.playfairDisplay(
+                      style: GoogleFonts.cormorantGaramond(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -1908,7 +1941,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                         height: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
                     SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -1985,7 +2018,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     const SizedBox(height: 12),
                     Text(
                       '${streak.currentStreak} day streak',
-                      style: GoogleFonts.playfairDisplay(
+                      style: GoogleFonts.cormorantGaramond(
                         fontSize: 28,
                         fontWeight: FontWeight.w700,
                         color: theme.colorScheme.onSurface,
@@ -2002,7 +2035,7 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -2045,25 +2078,20 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
     return 'Good evening';
   }
 
-  /// Time-aware welcome card: greeting line + new-vs-returning copy + streak +
-  /// settings cluster. New users see "Welcome to Rhema". Returning users see
-  /// "Welcome back" with a contextual nicety based on days away.
+  /// Time-aware welcome card: greeting line + (first-visit only) brand
+  /// headline + streak + settings cluster. Dec 2026: returning users no
+  /// longer see a "Welcome back to Rhema Study Bible" title — it was the
+  /// biggest single chrome block above scripture and the 6-agent review
+  /// flagged it as noise for anyone past their first open. First-visit
+  /// users still see the full "Welcome to Rhema Study Bible" so they
+  /// know what the app is.
   Widget _buildWelcomeHeader(ThemeData theme) {
     final brand = 'Rhema Study Bible';
-    final welcomeLine = _isFirstVisit
-        ? 'Welcome to $brand'
-        : _daysSinceLastVisit == 0
-            ? 'Welcome back to $brand'
-            : _daysSinceLastVisit == 1
-                ? "Welcome back — yesterday's chapter is waiting"
-                : _daysSinceLastVisit < 7
-                    ? "Welcome back — it's been $_daysSinceLastVisit days"
-                    : _daysSinceLastVisit < 30
-                        ? "Welcome back to $brand — we missed you"
-                        : 'Welcome back, friend — let\'s pick up where we left off';
+    final showWelcomeLine = _isFirstVisit;
+    final welcomeLine = _isFirstVisit ? 'Welcome to $brand' : '';
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+      padding: EdgeInsets.fromLTRB(18, 16, 12, showWelcomeLine ? 16 : 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         // Flattened Dec 2026 (Unvibe rule 8). Was a 3-stop gold→cream→
@@ -2085,24 +2113,28 @@ class _DashboardTabState extends ConsumerState<_DashboardTab> {
                     Text(
                       '${_greeting()} ✦',
                   style: GoogleFonts.literata(
-                    fontSize: 13,
+                    fontSize: showWelcomeLine ? 13 : 16,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.3,
-                    color: BrandColors.brown.withValues(alpha: 0.75),
+                    color: showWelcomeLine
+                        ? BrandColors.brown.withValues(alpha: 0.75)
+                        : BrandColors.brown,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  welcomeLine,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cormorantGaramond(
-                    fontSize: 22,
-                    height: 1.15,
-                    fontWeight: FontWeight.w700,
-                    color: BrandColors.brown,
+                if (showWelcomeLine) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    welcomeLine,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.cormorantGaramond(
+                      fontSize: 22,
+                      height: 1.15,
+                      fontWeight: FontWeight.w700,
+                      color: BrandColors.brown,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -2260,7 +2292,7 @@ class _BookPickerSheetState extends State<_BookPickerSheet> with SingleTickerPro
           ),
           Text('Choose a Book',
               style: GoogleFonts.literata(fontSize: 20, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
@@ -2438,35 +2470,18 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
 
   @override
   Widget build(BuildContext context) {
-    final tiles = [
-      // Icon choices tuned for semantic clarity + visual diversity:
-      // Study uses local_library (book + lectern, not a brain), Maps uses
-      // travel_explore (compass + globe), Prayer Wall uses spa (folded leaf,
-      // contemplative not volunteerish), Codex uses auto_stories (open book
-      // with mark), Reading Plan uses fact_check (checkable list).
+    // Grouped into three clusters per the 6-agent review (Dec 2026):
+    // nine equal tiles in one row read as a candy aisle; grouping into
+    // STUDY / EXPERIENCE / SERVE gives the nav a taxonomy. Colors on
+    // _TileData are now unused (the monochrome pass retired them) but
+    // the field stays so the constructor is source-compatible.
+    //
+    // Study — the deep-reading tools: Study tab, Codex commentary, Plan
+    // Experience — multi-sensory: Listen (audio), Maps (geography), Preach (voice)
+    // Serve — for-others: Prayer Wall, Kids portal, All Books index
+    final studyCluster = [
       _TileData(Icons.local_library_rounded, 'Study', const Color(0xFF5D4037),
           () => widget.ref.read(tabIndexProvider.notifier).set(2)),
-      _TileData(Icons.headphones_rounded, 'Listen', Colors.teal,
-          () => pushSubRoute(context, widget.ref,
-              route: SubRoute.listen,
-              builder: (_) => const ListenScreen())),
-      _TileData(Icons.collections_bookmark_rounded, 'All Books', Colors.indigo,
-          widget.onBookPicker),
-      _TileData(Icons.travel_explore_rounded, 'Maps', const Color(0xFF2E7D32),
-          () => pushSubRoute(context, widget.ref,
-              route: SubRoute.maps,
-              builder: (_) => const BibleMapsScreen())),
-      _TileData(Icons.child_care_rounded, 'Kids', Colors.pink,
-          () => showKidsPortal(context, () {
-            widget.ref.read(settingsProvider.notifier).setKidsMode(true);
-          })),
-      // Labels shortened so none truncate at compact-mode widths
-      // (iPhone SE/mini give each tile ~68px; "Prayer Wall",
-      // "Reading Plan", and "Preach to Me" were ellipsizing).
-      _TileData(Icons.spa_rounded, 'Prayer', Colors.deepPurple,
-          () => pushSubRoute(context, widget.ref,
-              route: SubRoute.prayer,
-              builder: (_) => const PrayerWallScreen())),
       _TileData(Icons.auto_stories_rounded, 'Codex', const Color(0xFF7A2E2E),
           () => pushSubRoute(context, widget.ref,
               route: SubRoute.codex,
@@ -2477,11 +2492,38 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
           () => pushSubRoute(context, widget.ref,
               route: SubRoute.readingPlan,
               builder: (_) => const ReadingPlanScreen())),
+    ];
+    final experienceCluster = [
+      _TileData(Icons.headphones_rounded, 'Listen', Colors.teal,
+          () => pushSubRoute(context, widget.ref,
+              route: SubRoute.listen,
+              builder: (_) => const ListenScreen())),
+      _TileData(Icons.travel_explore_rounded, 'Maps', const Color(0xFF2E7D32),
+          () => pushSubRoute(context, widget.ref,
+              route: SubRoute.maps,
+              builder: (_) => const BibleMapsScreen())),
       _TileData(Icons.record_voice_over, 'Preach',
           const Color(0xFFD4A843),
           () => pushSubRoute(context, widget.ref,
               route: SubRoute.preachTopic,
               builder: (_) => const PreachTopicScreen())),
+    ];
+    final serveCluster = [
+      _TileData(Icons.spa_rounded, 'Prayer', Colors.deepPurple,
+          () => pushSubRoute(context, widget.ref,
+              route: SubRoute.prayer,
+              builder: (_) => const PrayerWallScreen())),
+      _TileData(Icons.child_care_rounded, 'Kids', Colors.pink,
+          () => showKidsPortal(context, () {
+            widget.ref.read(settingsProvider.notifier).setKidsMode(true);
+          })),
+      _TileData(Icons.collections_bookmark_rounded, 'All Books', Colors.indigo,
+          widget.onBookPicker),
+    ];
+    final clusters = [
+      ('Study', studyCluster),
+      ('Experience', experienceCluster),
+      ('Serve', serveCluster),
     ];
 
     return Column(
@@ -2541,7 +2583,7 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
         AnimatedCrossFade(
           duration: const Duration(milliseconds: 300),
@@ -2549,45 +2591,64 @@ class _AdjustableQuickTilesState extends State<_AdjustableQuickTiles> {
               ? CrossFadeState.showSecond
               : CrossFadeState.showFirst,
 
-          // Compact: wrapping row so all tiles are visible without scrolling
-          firstChild: LayoutBuilder(
-            builder: (context, constraints) {
-              // On narrow screens use smaller tiles, otherwise standard size
-              final tileWidth = constraints.maxWidth < 380 ? 68.0 : 80.0;
-              return Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: tiles
-                    .map((t) => SizedBox(
-                          width: tileWidth,
-                          child: _QuickTile(
-                            icon: t.icon,
-                            label: t.label,
-                            color: t.color,
-                            onTap: t.onTap,
-                          ),
-                        ))
-                    .toList(),
-              );
-            },
+          // Compact: three rows (one per cluster), each with a small-caps
+          // Cormorant header. Tiles inside a cluster sit at equal width
+          // so the three columns line up across rows.
+          firstChild: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (int i = 0; i < clusters.length; i++) ...[
+                _ClusterHeader(label: clusters[i].$1),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    for (int j = 0; j < clusters[i].$2.length; j++) ...[
+                      if (j > 0) const SizedBox(width: 8),
+                      Expanded(
+                        child: _QuickTile(
+                          icon: clusters[i].$2[j].icon,
+                          label: clusters[i].$2[j].label,
+                          color: clusters[i].$2[j].color,
+                          onTap: clusters[i].$2[j].onTap,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                if (i < clusters.length - 1) const SizedBox(height: 16),
+              ],
+            ],
           ),
 
-          // Expanded: 3-column grid with bigger tiles
-          secondChild: GridView.count(
-            crossAxisCount: 3,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            childAspectRatio: 1.0,
-            children: tiles
-                .map((t) => _QuickTileLarge(
-                      icon: t.icon,
-                      label: t.label,
-                      color: t.color,
-                      onTap: t.onTap,
-                    ))
-                .toList(),
+          // Expanded: same three clusters, each as its own 3-column row
+          // of larger tiles with the same Cormorant small-caps header.
+          secondChild: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (int i = 0; i < clusters.length; i++) ...[
+                _ClusterHeader(label: clusters[i].$1),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 108,
+                  child: Row(
+                    children: [
+                      for (int j = 0; j < clusters[i].$2.length; j++) ...[
+                        if (j > 0) const SizedBox(width: 12),
+                        Expanded(
+                          child: _QuickTileLarge(
+                            icon: clusters[i].$2[j].icon,
+                            label: clusters[i].$2[j].label,
+                            color: clusters[i].$2[j].color,
+                            onTap: clusters[i].$2[j].onTap,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (i < clusters.length - 1) const SizedBox(height: 16),
+              ],
+            ],
           ),
         ),
       ],
@@ -2601,6 +2662,29 @@ class _TileData {
   final Color color;
   final VoidCallback onTap;
   _TileData(this.icon, this.label, this.color, this.onTap);
+}
+
+/// Small-caps Cormorant cluster header for Quick Actions ("Study",
+/// "Experience", "Serve"). Replaces the single flat "Quick actions"
+/// bar with named groupings so the nine-tile grid reads as a
+/// taxonomy instead of a candy aisle.
+class _ClusterHeader extends StatelessWidget {
+  const _ClusterHeader({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      label,
+      style: GoogleFonts.cormorantGaramond(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: BrandColors.brown,
+        letterSpacing: 0.3,
+        fontFeatures: const [FontFeature.enable('smcp')],
+      ),
+    );
+  }
 }
 
 /// Larger version of the quick tile for expanded grid mode.
@@ -2793,20 +2877,28 @@ class _JumpToPassageFieldState extends State<_JumpToPassageField> {
 
   @override
   Widget build(BuildContext context) {
+    // Light parchment pill inside the dark Continue Reading band.
+    // Previous version set white text + cream fill = unreadable when
+    // the user actually typed (user bug report with screenshot of "jhjh"
+    // nearly invisible). Now the pill is explicitly a light cream
+    // surface and the typed text, hint, and icons are all brown-deep.
+    // Dark-on-light contrast is 11.16:1.
+    const fill = Color(0xFFFBF2DF); // parchment
+    const ink = BrandColors.brownDeep;
+    final hintInk = BrandColors.brown.withValues(alpha: 0.55);
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.14),
+        color: fill,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.18),
+          color: BrandColors.gold.withValues(alpha: 0.35),
           width: 1,
         ),
       ),
       child: Row(
         children: [
           const SizedBox(width: 12),
-          Icon(Icons.menu_book_rounded,
-              size: 18, color: Colors.white.withValues(alpha: 0.75)),
+          Icon(Icons.menu_book_rounded, size: 18, color: BrandColors.brown),
           const SizedBox(width: 8),
           Expanded(
             child: TextField(
@@ -2816,19 +2908,22 @@ class _JumpToPassageFieldState extends State<_JumpToPassageField> {
               onSubmitted: (_) => _submit(),
               style: GoogleFonts.literata(
                 fontSize: 14,
-                color: Colors.white,
+                color: ink,
                 fontWeight: FontWeight.w600,
               ),
-              cursorColor: BrandColors.gold,
+              cursorColor: BrandColors.goldDeep,
               decoration: InputDecoration(
                 isDense: true,
+                filled: false,
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 12),
                 hintText: 'Jump to John 3:16, Psalm 23…',
                 hintStyle: GoogleFonts.literata(
                   fontSize: 14,
-                  color: Colors.white.withValues(alpha: 0.55),
+                  color: hintInk,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -2839,11 +2934,11 @@ class _JumpToPassageFieldState extends State<_JumpToPassageField> {
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: _submit,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
+              child: const Padding(
+                padding: EdgeInsets.symmetric(
                     horizontal: 12, vertical: 10),
                 child: Icon(Icons.arrow_forward_rounded,
-                    size: 20, color: BrandColors.gold),
+                    size: 20, color: BrandColors.goldDeep),
               ),
             ),
           ),
@@ -2870,10 +2965,10 @@ class _StreakStat extends StatelessWidget {
     return Column(
       children: [
         Icon(icon, color: color, size: 28),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
           value,
-          style: GoogleFonts.playfairDisplay(
+          style: GoogleFonts.cormorantGaramond(
             fontSize: 24,
             fontWeight: FontWeight.w700,
             color: Theme.of(context).colorScheme.onSurface,

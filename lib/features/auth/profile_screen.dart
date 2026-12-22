@@ -35,7 +35,7 @@ class ProfileScreen extends ConsumerWidget {
                     backgroundColor: const Color(0xFF5D4037),
                     child: Text(
                       _initials(profile?.displayName ?? user?.displayName ?? '?'),
-                      style: GoogleFonts.playfairDisplay(
+                      style: GoogleFonts.cormorantGaramond(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
                         color: BrandColors.gold,
@@ -46,7 +46,7 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(
                   profile?.displayName ?? user?.displayName ?? 'User',
-                  style: GoogleFonts.playfairDisplay(
+                  style: GoogleFonts.cormorantGaramond(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     color: theme.colorScheme.onSurface,

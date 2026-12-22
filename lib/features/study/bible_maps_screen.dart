@@ -1079,7 +1079,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                           children: [
                             Text(
                               place.name,
-                              style: GoogleFonts.playfairDisplay(
+                              style: GoogleFonts.cormorantGaramond(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
                                 color: _darkBrown,
@@ -1181,7 +1181,7 @@ class _PlaceInfoSheet extends StatelessWidget {
                     const SizedBox(height: 20),
                     Text(
                       'Related Verses',
-                      style: GoogleFonts.playfairDisplay(
+                      style: GoogleFonts.cormorantGaramond(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: _darkBrown,

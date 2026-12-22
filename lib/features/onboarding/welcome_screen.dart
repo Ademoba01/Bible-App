@@ -178,7 +178,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                               // "R" monogram
                               Text(
                                 'R',
-                                style: GoogleFonts.playfairDisplay(
+                                style: GoogleFonts.cormorantGaramond(
                                   fontSize: heroSize * 0.15,
                                   fontWeight: FontWeight.w700,
                                   color: BrandColors.gold,
@@ -204,7 +204,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
                         Text(
                           'Rhema',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.playfairDisplay(
+                          style: GoogleFonts.cormorantGaramond(
                             fontSize: titleSize,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,

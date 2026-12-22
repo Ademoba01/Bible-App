@@ -73,7 +73,7 @@ class RhemaTitle extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Text(
                   'Rhema Study Bible',
-                  style: GoogleFonts.playfairDisplay(
+                  style: GoogleFonts.cormorantGaramond(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: wordmarkColor,

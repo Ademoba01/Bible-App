@@ -1706,7 +1706,7 @@ class _VerseListState extends State<_VerseList> {
                   top: -8,
                   child: Text(
                     '$chapterNum',
-                    style: GoogleFonts.playfairDisplay(
+                    style: GoogleFonts.cormorantGaramond(
                       fontSize: 72,
                       fontWeight: FontWeight.w700,
                       color: (isDark ? Colors.white : BrandColors.brown)
@@ -1765,7 +1765,7 @@ class _VerseListState extends State<_VerseList> {
                       ),
                       TextSpan(
                         text: firstLetter,
-                        style: GoogleFonts.playfairDisplay(
+                        style: GoogleFonts.cormorantGaramond(
                           fontSize: fontSize * 2.5,
                           fontWeight: FontWeight.w700,
                           // Drop cap inherits red/blue color when the
