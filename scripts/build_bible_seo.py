@@ -126,39 +126,79 @@ BASE_CSS = """
   --brown-mid: #8D6E63;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: var(--parchment); color: var(--brown-deep); font-family: 'Lora', Georgia, 'Times New Roman', serif; line-height: 1.6; }
-header { background: var(--brown-deep); color: white; padding: 12px 20px; border-bottom: 3px solid var(--gold); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-header .brand { color: var(--gold); text-decoration: none; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; letter-spacing: 0.3px; margin-right: auto; }
-header .brand:hover { opacity: 0.9; }
-header .nav-link { color: rgba(255,255,255,0.85); text-decoration: none; font-family: 'Lora', Georgia, serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; padding: 4px 2px; border-bottom: 1px solid transparent; transition: border-color 0.15s, color 0.15s; }
-header .nav-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+/* Typographic signature kit (Dec 2026): oldstyle figures, real
+   ligatures, discretionary ligatures, kerning on globally. Literata
+   is the body face across Flutter + web (the Google Fonts face Google
+   Books commissioned for long-form reading); Cormorant Garamond
+   remains the display face. Two families, two jobs. */
+html, body { margin: 0; padding: 0; background: var(--parchment); color: var(--brown-deep); font-family: 'Literata', Georgia, 'Times New Roman', serif; line-height: 1.6; font-feature-settings: 'onum' 1, 'liga' 1, 'dlig' 1, 'kern' 1; text-rendering: optimizeLegibility; font-optical-sizing: auto; }
+/* Demoted the dark-brown nav band to a thin parchment bar so the
+   chapter H1 is the first thing the eye catches (hierarchy review:
+   the chapter page previously stacked 5 anchors above scripture).
+   Brand stays legible via the SVG mark; nav links sit quietly in
+   brown. */
+header { background: var(--parchment); color: var(--brown-deep); padding: 10px 20px; border-bottom: 1px solid rgba(160,123,40,0.3); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+header .brand { color: var(--brown-deep); text-decoration: none; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; letter-spacing: 0.3px; margin-right: auto; display: inline-flex; align-items: center; }
+header .brand svg { color: var(--gold-deep); }
+header .brand:hover { color: var(--gold-deep); }
+header .nav-link { color: var(--brown); text-decoration: none; font-family: 'Literata', Georgia, serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2px; padding: 4px 2px; border-bottom: 1px solid transparent; transition: border-color 0.15s, color 0.15s; }
+header .nav-link:hover { color: var(--gold-deep); border-bottom-color: var(--gold-deep); }
 @media (max-width: 560px) { header { padding: 10px 14px; gap: 12px; } header .brand { font-size: 17px; width: 100%; } header .nav-link { font-size: 12px; } }
-main { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; margin: 8px 0 4px; color: var(--brown-deep); font-weight: 700; letter-spacing: -0.5px; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 120px; }
+/* Roman-numeral chapter eyebrow — the Cambridge Pitt Minion convention.
+   Deliberately overrides Unvibe rule 2 (no eyebrows) because printed
+   Bibles have used this chapter marker for 500 years; it is scripture
+   convention, not AI-template chrome. */
+.chapter-eyebrow { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brown-mid); margin: 16px 0 2px; font-weight: 500; }
+h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; margin: 4px 0 2px; color: var(--brown-deep); font-weight: 700; letter-spacing: -0.5px; text-wrap: balance; }
 h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; margin: 24px 0 8px; color: var(--brown); font-weight: 600; }
-/* Breadcrumb: darkened from brown-mid (#8D6E63, 4.17:1 fails body AA)
-   to brown (#5D4037, 7.7:1 pass). */
 .breadcrumb { font-size: 13px; color: var(--brown); margin-bottom: 4px; }
 .breadcrumb a { color: var(--brown); text-decoration: none; }
 .breadcrumb a:hover { color: var(--gold-deep); text-decoration: underline; }
-/* Chapter nav: space + background tint instead of two borders
-   (Unvibe rule 5 — horizontal rules only where they do a job). */
-.chapter-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; margin: 20px 0; background: rgba(160,123,40,0.06); border-radius: 10px; font-size: 14px; }
-.chapter-nav a { color: var(--brown-deep); text-decoration: none; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: rgba(212,168,67,0.1); }
-.chapter-nav a:hover { background: rgba(212,168,67,0.25); }
-.chapter-nav .center { color: var(--brown-mid); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; }
-/* Open-in-app button: flat gold per Unvibe rule 8 (no gradients). */
+/* Compact chapter navigator (only one, below the last verse — not
+   above). Thin inline arrows + a quiet centre label. No block band,
+   no background pill. */
+.chapter-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin: 24px 0 4px; font-size: 14px; }
+.chapter-nav a { color: var(--brown); text-decoration: none; font-weight: 600; }
+.chapter-nav a:hover { color: var(--gold-deep); }
+.chapter-nav .center { color: var(--brown-mid); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; letter-spacing: 0.08em; }
+/* Inline "Open in app" button — used only on the book-index and
+   bible-index pages. Chapter pages use the floating pill below. */
 .open-app { display: inline-block; margin: 16px 0 8px; padding: 10px 18px; background: var(--gold); color: #3E2723; text-decoration: none; font-weight: 700; border-radius: 22px; font-size: 14px; box-shadow: 0 2px 6px rgba(160,123,40,0.2); }
-.open-app:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(160,123,40,0.3); }
-.verse { padding: 4px 0; scroll-margin-top: 80px; }
-.verse-num { color: var(--gold-deep); font-weight: 700; font-size: 0.85em; vertical-align: super; margin-right: 6px; font-family: 'Lora', Georgia, serif; }
-.verse-num a { color: inherit; text-decoration: none; }
-.verse-num a:hover { color: var(--brown-deep); }
+.open-app:hover { background: #E3B855; }
+/* Floating "Open in Rhema app" pill — a single bottom-right action,
+   lets scripture start right at the fold. Replaces the two block CTAs
+   that previously sat above and below the chapter text. */
+.open-app-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; padding: 12px 20px; background: var(--gold); color: #3E2723; text-decoration: none; font-weight: 700; border-radius: 999px; font-size: 14px; box-shadow: 0 6px 20px rgba(42,33,24,0.25); display: inline-flex; align-items: center; gap: 8px; }
+.open-app-float:hover { background: #E3B855; }
+@media (max-width: 480px) { .open-app-float { bottom: 16px; right: 16px; padding: 10px 16px; font-size: 13px; } }
+/* Hanging verse numbers — oldstyle Cormorant figures in a 48px left
+   gutter. Replaces the previous inline gold superscript which read as
+   UI chrome; this reads as a printed study Bible. */
+.chapter-text { font-size: 18px; line-height: 1.7; letter-spacing: -0.1px; padding-left: 56px; position: relative; text-wrap: pretty; }
+.chapter-text .verse { display: block; position: relative; padding: 2px 0; scroll-margin-top: 80px; }
+.chapter-text .verse-num { position: absolute; left: -56px; top: 0; width: 44px; text-align: right; font-family: 'Cormorant Garamond', Georgia, serif; font-variant-numeric: oldstyle-nums; font-feature-settings: 'onum' 1; color: var(--brown-mid); font-size: 0.9em; font-weight: 500; padding-top: 6px; }
+.chapter-text .verse-num a { color: inherit; text-decoration: none; }
+.chapter-text .verse-num a:hover { color: var(--brown-deep); }
+.chapter-text .verse-text { display: inline; }
+/* Drop cap on verse 1 — 3-line Cormorant Garamond, printed-Bible
+   register. Only the first verse of the chapter. */
+.chapter-text .verse:first-of-type .verse-text::first-letter { float: left; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 4.4em; line-height: 0.85; padding: 6px 10px 0 0; color: var(--gold-deep); font-weight: 700; }
+/* Tetragrammaton: L-ᴏʀᴅ small caps with a touch of letter-spacing.
+   Markup carries aria-label="LORD" so screen readers still say the
+   name correctly even though the glyphs render as small caps. */
+.tetra { font-variant: small-caps; letter-spacing: 0.04em; }
+/* Per-verse "open in app" link: subtle, appears on hover/target. */
 .verse-open { display: inline-block; margin-left: 6px; padding: 0 6px; color: var(--gold-deep); text-decoration: none; font-size: 0.8em; font-weight: 700; opacity: 0; transition: opacity 0.15s; vertical-align: super; }
 .verse:hover .verse-open, .verse:target .verse-open { opacity: 1; }
 .verse-open:hover { color: var(--brown-deep); }
-.chapter-text { font-size: 17px; line-height: 1.75; letter-spacing: -0.1px; }
 .chapter-text .verse:target { background: rgba(212,168,67,0.25); border-radius: 4px; padding-left: 6px; padding-right: 6px; margin-left: -6px; }
+@media (max-width: 480px) {
+  .chapter-text { padding-left: 42px; font-size: 17px; }
+  .chapter-text .verse-num { left: -42px; width: 32px; font-size: 0.85em; }
+  .chapter-text .verse:first-of-type .verse-text::first-letter { font-size: 3.6em; padding: 4px 8px 0 0; }
+  h1 { font-size: 36px; }
+}
 .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 12px 0 32px; }
 .book-grid a { display: block; padding: 10px 12px; background: var(--cream); color: var(--brown-deep); text-decoration: none; border: 1px solid rgba(160,123,40,0.25); border-radius: 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; font-weight: 600; text-align: center; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
 .book-grid a:hover { background: var(--gold); color: var(--brown-deep); border-color: var(--gold-deep); }
@@ -175,7 +215,7 @@ footer a { color: var(--brown); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .open-app:hover { transform: none; }
+  .open-app-float { transform: none; }
 }
 @media (prefers-color-scheme: dark) {
   html, body { background: #2C1A12; color: #E8D9C4; }
@@ -195,6 +235,52 @@ def slugify(name: str) -> str:
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
+
+
+def int_to_roman(n: int) -> str:
+    """Printed-Bible convention: chapter headings carry a roman-numeral
+    eyebrow ('CHAPTER III'). We follow the classical additive-subtractive
+    system up to 3999 which comfortably covers every chapter in any book
+    of scripture (max: Psalms 150)."""
+    vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
+    syms = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I']
+    out = []
+    for v, s in zip(vals, syms):
+        while n >= v:
+            out.append(s)
+            n -= v
+    return ''.join(out)
+
+
+# Match the tetragrammaton as it appears in the KJV: LORD (most common),
+# the possessives LORD'S / LORDS, and GOD when used as the second element
+# of "Lord GOD" (Adonai YHWH). Case-sensitive — the KJV never shouts
+# these words for emphasis, so an all-caps token here is always the
+# divine name. Match on esc()'d text so HTML entities stay safe.
+_TETRA_RE = re.compile(r"\b(LORD(?:&#x27;S|&#39;S|\u2019S|S)?|GOD)\b")
+
+
+def _tetra_sub(m: "re.Match") -> str:
+    tok = m.group(0)
+    # Render as "Lord" / "God" (first letter capital, rest lowercase)
+    # so the CSS small-caps variant renders the classical L-ᴏʀᴅ form.
+    # Apostrophe variants (&#39;S, ’S, S) carry through.
+    first = tok[0]
+    rest = tok[1:]
+    # Normalise straight apostrophes to typographic within the rendered span
+    if rest.startswith('&#x27;S') or rest.startswith('&#39;S'):
+        rest = '\u2019s'
+    elif rest.startswith('\u2019S'):
+        rest = '\u2019s'
+    elif rest == 'S':
+        rest = 's'
+    else:
+        rest = rest.lower()
+    return f'<span class="tetra" aria-label="{tok}">{first}{rest}</span>'
+
+
+def mark_tetragrammaton(escaped_text: str) -> str:
+    return _TETRA_RE.sub(_tetra_sub, escaped_text)
 
 
 def load_book(stem: str) -> dict:
@@ -281,15 +367,21 @@ def render_chapter_page(
     verse_app_base = f"{SITE}/?book={book_name.replace(' ', '%20')}&chapter={chapter_num}&verse="
     verse_lines = []
     for vn, text in verses:
+        # Verse text wrapped in its own span so the ::first-letter drop
+        # cap on verse 1 targets the first letter of the SCRIPTURE, not
+        # the verse number. Tetragrammaton markup runs after esc() so
+        # HTML entities stay safe (see mark_tetragrammaton).
+        body = mark_tetragrammaton(esc(text))
         verse_lines.append(
             f'<span class="verse" id="v{vn}">'
             f'<span class="verse-num"><a href="#v{vn}" aria-label="Verse {vn}">{vn}</a></span>'
-            f'{esc(text)}'
+            f'<span class="verse-text">{body}</span>'
             f'<a class="verse-open" href="{verse_app_base}{vn}" rel="noopener" '
             f'aria-label="Open verse {vn} in the Rhema app" title="Open in app">↗</a>'
             f'</span>'
         )
     verse_html = "\n      ".join(verse_lines)
+    chapter_roman = int_to_roman(chapter_num)
 
     nav_prev = (
         f'<a href="/bible/{book_slug}/{prev_ch}/" rel="prev">‹ Chapter {prev_ch}</a>'
@@ -323,7 +415,7 @@ def render_chapter_page(
 <meta name="twitter:image" content="https://rhemabibles.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{ldjson}</script>
 <style>{BASE_CSS}</style>
 </head>
@@ -338,41 +430,40 @@ def render_chapter_page(
 </header>
 <main>
   <div class="breadcrumb"><a href="/bible/">Bible</a> · <a href="/bible/{book_slug}/">{esc(book_name)}</a> · Chapter {chapter_num}</div>
+  <p class="chapter-eyebrow">Chapter {chapter_roman}</p>
   <h1>{esc(ref)}</h1>
-  <p style="color:var(--brown-mid); font-size:13px; margin:0 0 4px;">King James Version · {testament}</p>
-  <a class="open-app" href="{open_app_url}" rel="noopener">Open in the Rhema app →</a>
-
-  <div class="chapter-nav">
-    {nav_prev}
-    <span class="center">Chapter {chapter_num} of {total_chapters}</span>
-    {nav_next}
-  </div>
 
   <article class="chapter-text">
       {verse_html}
   </article>
 
+  <!-- Compact chapter navigator — one instance only, below the last
+       verse, thin inline arrows. The previous template stacked two
+       block navigators + two block "Open in app" buttons around the
+       chapter text, burying scripture under five anchors. -->
   <div class="chapter-nav">
     {nav_prev}
     <span class="center">Chapter {chapter_num} of {total_chapters}</span>
     {nav_next}
   </div>
-
-  <a class="open-app" href="{open_app_url}" rel="noopener">Open {esc(ref)} in the app →</a>
 </main>
+
+<!-- Floating "Open in Rhema app" pill. One action, out of the way of
+     scripture, always one tap from a logged-in reader. -->
+<a class="open-app-float" href="{open_app_url}" rel="noopener">Open in Rhema app →</a>
+
 <script>
-/* Keep the chapter-level "Open in app" buttons in sync with whichever
-   verse the reader is actually looking at. If the URL has #v23 or
-   they clicked a verse anchor, both big "Open" buttons rewrite their
-   href to include &verse=23 so the Flutter app lands exactly there
-   with highlight + auto-scroll. */
+/* Keep the floating pill in sync with whichever verse the reader is
+   looking at. If the URL has #v23 the pill rewrites its href to
+   include &verse=23 so the Flutter app lands exactly there with
+   highlight + auto-scroll. */
 (function() {{
   var baseUrl = "{open_app_url}";
   function syncOpenAppLinks() {{
     var hash = window.location.hash;
     var m = hash.match(/^#v(\\d+)$/);
     var target = m ? baseUrl + "&verse=" + m[1] : baseUrl;
-    document.querySelectorAll('a.open-app').forEach(function(a) {{
+    document.querySelectorAll('a.open-app-float').forEach(function(a) {{
       a.href = target;
     }});
   }}
@@ -419,7 +510,7 @@ def render_book_page(book_name: str, book_slug: str, chapters: dict, testament: 
 <meta name="twitter:image" content="https://rhemabibles.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <style>{BASE_CSS}</style>
 </head>
 <body>
@@ -486,7 +577,7 @@ def render_index(books: list) -> str:
 <meta name="twitter:image" content="https://rhemabibles.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <style>{BASE_CSS}</style>
 </head>
 <body>

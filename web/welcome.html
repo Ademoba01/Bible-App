@@ -27,7 +27,7 @@
        Two faces, two jobs. Playfair Display was previously loaded and
        used on .wordmark; removed per Unvibe rule 6 (overused serif
        trio with Instrument Serif and Fraunces). -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -43,10 +43,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Literata', Georgia, serif;
       color: var(--ink);
       background: var(--parchment);
       line-height: 1.6;
+      font-feature-settings: 'onum' 1, 'liga' 1, 'dlig' 1, 'kern' 1;
+      text-rendering: optimizeLegibility;
+      font-optical-sizing: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -106,15 +109,36 @@
       font-size: clamp(16px, 2vw, 22px);
       color: rgba(255,255,255,0.82);
       max-width: 640px;
-      margin: 0 auto 40px;
+      margin: 0 0 40px;
     }
 
-    /* CTAs */
+    /* CTAs — one gold button + three secondary text links on one
+       line. Review feedback: four equal-weight glass buttons flattened
+       the primary action. Now the eye has a single target. */
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      justify-content: center;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .cta-secondary-links {
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-left: 8px;
+    }
+    .cta-secondary-links a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255,255,255,0.4);
+    }
+    .cta-secondary-links a:hover {
+      color: white;
+      text-decoration-color: white;
     }
     .btn {
       display: inline-flex;
@@ -322,16 +346,16 @@
       <p class="hero-tagline">
         Read scripture, hear it, search it, study it. Free and ad-free, for families and students of the word.
       </p>
-      <!-- Primary CTA row. Only the web app is live; iOS/Android are
-           in beta behind GitHub. Previous version used a dead Play
-           Store link + "🍎 coming soon" chip; both read as
-           unprofessional. Emoji glyphs stripped per Unvibe (icons
-           belong in SVG or type, not emoji). -->
+      <!-- One gold CTA, three text links on one line. Previously
+           shipped four equal-weight buttons — the primary target
+           disappeared in the flat row. Design-review feedback. -->
       <div class="cta-row">
         <a href="/" class="btn btn-primary">Open the Web App</a>
-        <a href="https://github.com/Ademoba01/Bible-App/releases" class="btn btn-glass" rel="noopener">Android APK (Beta)</a>
-        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">iOS beta — join on GitHub</a>
-        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">Star on GitHub</a>
+        <span class="cta-secondary-links">
+          <a href="https://github.com/Ademoba01/Bible-App/releases" rel="noopener">Android APK (Beta)</a>
+          <a href="https://github.com/Ademoba01/Bible-App" rel="noopener">iOS beta on GitHub</a>
+          <a href="https://github.com/Ademoba01/Bible-App" rel="noopener">Source code</a>
+        </span>
       </div>
     </div>
   </section>
@@ -413,10 +437,12 @@
     <div class="container">
       <h2 style="font-size: clamp(36px, 6vw, 56px); margin-bottom: 16px;">Pick up where you left off</h2>
       <p class="lede" style="margin: 0 auto 40px;">No signup required. Open the app, choose a translation, start reading.</p>
-      <div class="cta-row">
+      <div class="cta-row" style="justify-content: center;">
         <a href="/" class="btn btn-primary">Open the Web App</a>
-        <a href="https://github.com/Ademoba01/Bible-App/releases" class="btn btn-glass" rel="noopener">Android APK (Beta)</a>
-        <a href="https://github.com/Ademoba01/Bible-App" class="btn btn-glass" rel="noopener">iOS beta — join on GitHub</a>
+        <span class="cta-secondary-links">
+          <a href="https://github.com/Ademoba01/Bible-App/releases" rel="noopener">Android APK (Beta)</a>
+          <a href="https://github.com/Ademoba01/Bible-App" rel="noopener">iOS beta on GitHub</a>
+        </span>
       </div>
     </div>
   </section>
