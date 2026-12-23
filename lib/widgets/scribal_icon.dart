@@ -193,53 +193,77 @@ class _ScribalPainter extends CustomPainter {
     }
   }
 
-  // ───────── 4. Listen — ear + three sound waves ────────────────
+  // ───────── 4. Listen — shofar (ram's horn, cf. Joshua 6) ──────
+  // Redrawn Dec 2026 from the ear+waves draft. The shofar carries
+  // the "listen / hear the trumpet" register from scripture (Num
+  // 10, Josh 6, Lev 25) and reads as unique against the other
+  // glyphs — no other tile uses a curved horn silhouette.
   void _drawListen(Canvas c, Paint p) {
-    // Simple ear shape.
-    final ear = Path()
-      ..moveTo(9, 6)
-      ..cubicTo(6, 6, 6, 14, 9, 15)
-      ..lineTo(9, 18)
-      ..quadraticBezierTo(9, 20, 11, 20)
-      ..quadraticBezierTo(13, 20, 13, 17)
-      ..quadraticBezierTo(13, 14, 11, 12)
-      ..quadraticBezierTo(10, 10, 12, 8)
-      ..quadraticBezierTo(13, 6, 11, 6)
+    // Horn body: curved from narrow mouthpiece (bottom-left) up and
+    // over, flaring to the bell (upper-right).
+    final outer = Path()
+      ..moveTo(5, 18)                          // mouthpiece opening
+      ..cubicTo(3, 14, 4, 7, 10, 5)            // left curve climbing
+      ..cubicTo(14, 4, 18, 5, 20, 8)           // crown + bell start
+      ..lineTo(17.5, 10)                       // bell top edge
+      ..cubicTo(14, 9, 10, 10, 8, 14)          // inner curve down
+      ..cubicTo(7, 16, 7, 17, 7.5, 18)         // under the bell
       ..close();
-    c.drawPath(ear, p);
-    // Three arcs expanding to the right (sound).
-    for (var i = 0; i < 3; i++) {
-      final r = 2.5 + i * 2.2;
-      final arc = Path();
-      arc.addArc(
-        Rect.fromCircle(center: const Offset(14.5, 12), radius: r),
-        -0.9,
-        1.8,
-      );
-      c.drawPath(arc, p);
-    }
+    c.drawPath(outer, p);
+    // Mouthpiece rim: a short line at the narrow end.
+    final rim = Path()
+      ..moveTo(4.5, 18.5)
+      ..lineTo(8, 18.5);
+    c.drawPath(rim, p);
+    // Two breath lines emerging from the bell (sounding).
+    final b1 = Path()
+      ..moveTo(21, 6.5)
+      ..lineTo(22.5, 5);
+    c.drawPath(b1, p);
+    final b2 = Path()
+      ..moveTo(19.5, 4.5)
+      ..lineTo(20, 2.5);
+    c.drawPath(b2, p);
   }
 
-  // ───────── 5. Maps — 4-point compass rose inside a circle ─────
+  // ───────── 5. Maps — folded parchment map with a cross-mark ───
+  // Redrawn Dec 2026 from the compass-in-circle draft. The circled
+  // rose read as a modern logo; a folded map with a destination
+  // cross is a clearer scriptural signal (biblical geography,
+  // "the way marked out"). Shape: an unfolded parchment with two
+  // vertical fold creases + a cross ✠ marking a place.
   void _drawMaps(Canvas c, Paint p) {
-    final circle = Path()
-      ..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 9));
-    c.drawPath(circle, p);
-    // 4-point star: two kite shapes crossed.
-    final north = Path()
-      ..moveTo(12, 3.5)
-      ..lineTo(13.3, 12)
-      ..lineTo(12, 20.5)
-      ..lineTo(10.7, 12)
+    // Outer parchment with slightly angled top + bottom (hand-held
+    // feel rather than ruled rectangle).
+    final sheet = Path()
+      ..moveTo(3.5, 6)
+      ..lineTo(9, 5)
+      ..lineTo(15, 6)
+      ..lineTo(20.5, 5)
+      ..lineTo(20.5, 18)
+      ..lineTo(15, 19)
+      ..lineTo(9, 18)
+      ..lineTo(3.5, 19)
       ..close();
-    c.drawPath(north, p);
-    final east = Path()
-      ..moveTo(20.5, 12)
-      ..lineTo(12, 13.3)
-      ..lineTo(3.5, 12)
-      ..lineTo(12, 10.7)
-      ..close();
-    c.drawPath(east, p);
+    c.drawPath(sheet, p);
+    // Two fold creases (vertical, through the two inner points).
+    final fold1 = Path()
+      ..moveTo(9, 5)
+      ..lineTo(9, 18);
+    c.drawPath(fold1, p);
+    final fold2 = Path()
+      ..moveTo(15, 6)
+      ..lineTo(15, 19);
+    c.drawPath(fold2, p);
+    // Destination cross-mark ✠ in the right-hand panel.
+    final crossV = Path()
+      ..moveTo(17.5, 9.5)
+      ..lineTo(17.5, 14.5);
+    c.drawPath(crossV, p);
+    final crossH = Path()
+      ..moveTo(15.5, 12)
+      ..lineTo(19.5, 12);
+    c.drawPath(crossH, p);
   }
 
   // ───────── 6. Preach — scroll with voice lines above ──────────
@@ -299,38 +323,50 @@ class _ScribalPainter extends CustomPainter {
     c.drawPath(base, p);
   }
 
-  // ───────── 8. Kids — open book with a sabbath star above ──────
+  // ───────── 8. Kids — Noah's ark silhouette ────────────────────
+  // Redrawn Dec 2026 from the open-book+star draft. The Star of
+  // David overlapped the pages and competed visually; Noah's ark
+  // is the single most-recognised kids'-Bible symbol in the
+  // category. Shape: a curved hull with a small cabin + roof on
+  // top, and a mast as the vertical anchor line.
   void _drawKids(Canvas c, Paint p) {
-    // Open book as two pages.
-    final left = Path()
-      ..moveTo(4, 17)
-      ..quadraticBezierTo(4, 11, 12, 12)
-      ..lineTo(12, 19)
-      ..quadraticBezierTo(8, 19, 4, 19.5)
+    // Hull — a shallow boat curve.
+    final hull = Path()
+      ..moveTo(3, 15)
+      ..quadraticBezierTo(4, 20, 9, 20)
+      ..lineTo(15, 20)
+      ..quadraticBezierTo(20, 20, 21, 15)
+      ..lineTo(3, 15)
       ..close();
-    c.drawPath(left, p);
-    final right = Path()
-      ..moveTo(20, 17)
-      ..quadraticBezierTo(20, 11, 12, 12)
-      ..lineTo(12, 19)
-      ..quadraticBezierTo(16, 19, 20, 19.5)
+    c.drawPath(hull, p);
+    // Two hull plank lines (giving the boat a woven/timber feel).
+    final plank = Path()
+      ..moveTo(4.5, 17.4)
+      ..lineTo(19.5, 17.4);
+    c.drawPath(plank, p);
+    // Cabin base (deck house).
+    final cabin = Path()
+      ..moveTo(8, 15)
+      ..lineTo(8, 10)
+      ..lineTo(16, 10)
+      ..lineTo(16, 15);
+    c.drawPath(cabin, p);
+    // Pitched roof above the cabin.
+    final roof = Path()
+      ..moveTo(7, 10)
+      ..lineTo(12, 6)
+      ..lineTo(17, 10)
       ..close();
-    c.drawPath(right, p);
-    // 6-point sabbath star above — drawn as two overlapping
-    // equilateral triangles (Star of David construction, used
-    // scripturally as a shining mark).
-    final tri1 = Path()
-      ..moveTo(12, 3.5)
-      ..lineTo(14.6, 7.8)
-      ..lineTo(9.4, 7.8)
-      ..close();
-    final tri2 = Path()
-      ..moveTo(12, 9.5)
-      ..lineTo(9.4, 5.2)
-      ..lineTo(14.6, 5.2)
-      ..close();
-    c.drawPath(tri1, p);
-    c.drawPath(tri2, p);
+    c.drawPath(roof, p);
+    // Small cross at the apex (ark as foreshadow of the cross).
+    final apexV = Path()
+      ..moveTo(12, 4)
+      ..lineTo(12, 7);
+    c.drawPath(apexV, p);
+    final apexH = Path()
+      ..moveTo(10.6, 5.2)
+      ..lineTo(13.4, 5.2);
+    c.drawPath(apexH, p);
   }
 
   // ───────── 9. All Books — three stacked volumes ───────────────
